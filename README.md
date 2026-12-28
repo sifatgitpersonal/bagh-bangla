@@ -5,6 +5,7 @@ A small web app that teaches Bangla to complete beginners who speak English. "Ba
 - Twelve stops around Bangladesh: six on first words, then six that each teach one grammar idea
 - Lessons that unlock in order, with a skip test for people who already know some Bangla
 - Listening, sentence building, missing words, typing and short conversations
+- Speaking practice in stops 1 to 6: record yourself and compare with the example. Recordings stay on the device.
 - Timed reviews that bring words back after 1, 3, 7, 14, 30 and 60 days
 - A 14-step course on the Bangla letters
 - Audio for every word, sentence and letter

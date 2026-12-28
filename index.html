@@ -83,6 +83,7 @@ label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500}in
 .line .rom,.line .en{display:block}.line .en{font-weight:600;margin-top:2px}
 .tik.lock{background:transparent;box-shadow:none;border:2px dashed var(--line);color:var(--soft)}.tik.lock::before{border-color:transparent}.pad{position:absolute;right:14px;top:14px;width:22px}.skip{border:2px solid currentColor;border-radius:12px;padding:6px 14px;font-size:16px}.skip:active{opacity:.6}.left{font-weight:600;white-space:nowrap}
 .norom #list .rom{display:none}
+.bub .en{display:block;font-size:18px;margin-top:2px}.talk{margin:0}.ex:has(.talk){gap:14px}.talk button,#notalk{border:2px solid currentColor;border-radius:14px;min-height:52px;padding:8px 18px;font-weight:700}.talk button[hidden]{display:none}#mic{background:var(--sea);border-color:var(--sea);color:#fff}#mic.on{background:var(--pink);border-color:var(--pink)}#mic:disabled{opacity:.6}#notalk{border:0;padding:0;min-height:44px;text-decoration:underline;text-align:left;justify-self:start;align-self:flex-start}.small{font-size:15px}
 .part{font:800 22px "Baloo Da 2",sans-serif;margin-bottom:10px}.due{background:var(--sea);color:#fff;padding-block:22px}.due .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}.due h2{font-size:26px}
 .hint{max-width:58ch;font-size:19px}.glyph{font-size:76px;line-height:1.3}.alt{margin-left:8px;text-decoration:underline;text-underline-offset:4px}.steps{margin-bottom:34px}.steps .tik{background:var(--pick)}.steps .tik.next{background:var(--pink)}
 .end{text-align:center;align-items:center;justify-content:center}.end svg{width:210px}.end dl{display:flex;gap:34px;margin:0}.end dd{margin:0;font:800 38px/1 "Baloo Da 2",sans-serif}
@@ -325,8 +326,28 @@ function lesson(id){const l=BY[id];if(l.u>=PART2)return harder(l);if(l.slow)retu
   }else{for(const x of c.s)q.push(ex('new',x),build(x,'e',c.s));mix(c.s).forEach(x=>q.push(build(x,'b',c.s)));q.push(pairs(c.w));mix(c.w).slice(0,2).forEach(x=>q.push(hear(x,c.w)))}
   return q}
 function begin(id,q,title){P={id,title,q,i:0,n:q.length,wrong:0,first:0,bad:[]};reset();draw();scrollTo(0,0);cue()}
-const reset=()=>{pick=null;tray=[];checked=false;sel=null;solved=0};
-function start(id){if(id[0]=='L'){const i=+id.slice(2);begin(id,letterStep(i),'Letters')}else begin(id,lesson(id),C[BY[id].u].t)}
+// ---- Speaking. Record yourself, compare with the example, mark yourself. Recordings never leave the page and are dropped at the next question.
+let take=null,micOff=false;const mine=new Audio();
+const canTalk=()=>!micOff&&!window.claude&&!!navigator.mediaDevices?.getUserMedia&&!!window.MediaRecorder;
+const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}}; // iPhone: without this, playback can go to the quiet earpiece
+const stopRec=()=>{if(take?.rec?.state=='recording')take.rec.stop()};
+function dropTake(){const t=take;take=null;mine.pause();if(!t)return;clearTimeout(t.timer);if(t.rec?.state=='recording')t.rec.stop();t.stream?.getTracks().forEach(k=>k.stop());if(t.url)URL.revokeObjectURL(t.url);session('auto')}
+async function record(){if(take?.wait)return;if(take?.rec?.state=='recording')return stopRec();
+  dropTake();player.pause();window.speechSynthesis?.cancel();const t=take={wait:true};paintTalk();
+  try{session('play-and-record');const s=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(take!==t){s.getTracks().forEach(k=>k.stop());if(!take)session('auto');return}
+    t.stream=s;const rec=t.rec=new MediaRecorder(s),bits=[];rec.ondataavailable=e=>{if(e.data.size)bits.push(e.data)};
+    rec.onstop=()=>{s.getTracks().forEach(k=>k.stop());if(take!==t)return;clearTimeout(t.timer);session('auto');
+      if(bits.length){t.url=URL.createObjectURL(new Blob(bits,{type:rec.mimeType}));mine.src=t.url}else msg('Nothing was recorded. Please try again.');paintTalk()};
+    s.getAudioTracks()[0].onended=stopRec;rec.start();t.wait=false;t.timer=setTimeout(stopRec,8000);paintTalk()
+  }catch(e){if(take!==t)return;dropTake();paintTalk();msg(e.name=='NotAllowedError'?'The microphone is blocked. Allow it for this site in your browser settings, or tap “Can’t speak now”.':'The microphone could not start. Try again, or tap “Can’t speak now”.')}}
+function paintTalk(){const b=$('#mic');if(!b)return;const on=take?.rec?.state=='recording',done=!!take?.url;b.classList.toggle('on',on);b.disabled=!!take?.wait;
+  b.textContent=on?'Stop recording':done?'Record again':take?.wait?'Starting the mic':'Record yourself';$('#mine').hidden=!done;
+  $('#talkmsg').textContent=on?'Recording. Say it now.':done?'Play both. Do they sound alike? If so, tap “Got it”. If not, record again.':'Listen to the example, then record yourself saying it.';ready()}
+function noTalk(){micOff=true;P.q=P.q.filter((y,i)=>i<P.i||y.k!='talk');reset();if(P.i>=P.q.length)finish();draw();scrollTo(0,0);cue()}
+addEventListener('pagehide',stopRec);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRec()});
+const reset=()=>{dropTake();pick=null;tray=[];checked=false;sel=null;solved=0};
+function start(id){if(id[0]=='L'){const i=+id.slice(2);begin(id,letterStep(i),'Letters')}else{const l=BY[id],q=lesson(id);if(l.u<PART2&&canTalk())mix(l.x).slice(0,2).forEach(x=>q.push(ex('talk',x)));begin(id,q,C[l.u].t)}}
 // Review gets harder as an item is learned: recognise it, recall it, then type or build it
 // ---- Locks. A lesson opens when the one before it is finished. Passing a skip test opens every stop before the one tested for.
 const isOpen=id=>{const i=ids.indexOf(id),was=ids[i-1];return !!(S.openall||i<1||S.done[id]||S.skip[BY[id].u]||S.done[was]||S.skip[BY[was].u])};
@@ -341,7 +362,7 @@ function review(){const ks=Object.keys(S.miss).filter(b=>FIND[b]).sort((a,b)=>S.
   begin('review',ks.map(b=>{const x=FIND[b],s=C.flatMap(u=>u.s);return s.includes(x)?build(x,'e',s):Math.random()<.5?mean(x,C.flatMap(u=>u.w)):speak(x,C.flatMap(u=>u.w))}),'Tricky words')}
 function letters(set){begin('letters',mix(set).slice(0,8).flatMap(x=>[{...ex('letter',x),o:choices(x,set,'e')}]),'Letters')}
 
-const TITLE={new:'New to you',mean:'What does this mean?',speak:'How do you say this?',hear:'What do you hear?',pairs:'Match the pairs',build:'Build the sentence',letter:'Which sound does it make?',find:'Which letter makes this sound?',glyph:'A new letter',note:'How Bangla writing works',blend:'Read a word, sound by sound',read:'Read this word',rule:'How it works',fill:'Fill in the missing word',type:'Type what you hear',chat:'Choose a reply'},CARD={rule:1,new:1,glyph:1,note:1,blend:1};
+const TITLE={new:'New to you',mean:'What does this mean?',speak:'How do you say this?',hear:'What do you hear?',pairs:'Match the pairs',build:'Build the sentence',letter:'Which sound does it make?',find:'Which letter makes this sound?',glyph:'A new letter',note:'How Bangla writing works',blend:'Read a word, sound by sound',read:'Read this word',rule:'How it works',fill:'Fill in the missing word',type:'Type what you hear',chat:'Choose a reply',talk:'Say it out loud'},CARD={talk:1,rule:1,new:1,glyph:1,note:1,blend:1};
 const chips=(a,j)=>`<div class="gloss">${a.map(([b,r,g],i)=>(i&&j?`<b>${j[i-1]||j[0]}</b>`:'')+`<span><b lang="bn">${esc(b)}</b><small>${esc(r)}</small>${g?esc(g):''}</span>`).join('')}</div>`;
 function drawPlay(){
   if(P.i>=P.q.length)return drawEnd();
@@ -364,12 +385,13 @@ function drawPlay(){
   if(x.k=='fill'){const gap=(s,j)=>s.split(' ').map((w,i)=>i==x.i?`<span class="gap">${checked?esc(w):'?'}</span>`:esc(w)).join(' ');h=bub(`<div class="big" lang="bn">${gap(x.b)}</div>${S.rom?`<span class="rom">${gap(x.r)}</span>`:''}`)+`<p class="hint">${esc(cap(x.e))}</p>`+opts(o=>bn(o.b,o))}
   if(x.k=='chat')h=[...x.before.map((y,i)=>[y,i%2]),[x.ask,0]].map(([y,me])=>me?`<div class="line me"><div class="bub"><b lang="bn">${esc(y.b)}</b>${rom(y)}<span class="en">${esc(full(y.e))}</span></div></div>`:`<div class="line">${bagh}<div class="bub"><div class="row">${sayBtn(y.b)}<div><b lang="bn">${esc(y.b)}</b>${rom(y)}<span class="en">${esc(full(y.e))}</span></div></div></div></div>`).join('')+`<div class="opts one">${x.o.map((o,i)=>`<button class="op" data-pick="${i}" aria-pressed="false">${bn(o.b,o)}</button>`).join('')}</div>`;
   if(x.k=='type')h=bub(x.again?`<div class="row" style="margin:0">${sayBtn(x.b)}<div><div class="big" lang="bn">${esc(x.b)}</div>${esc(cap(x.e))}</div></div>`:sayBtn(x.b,'xl')+`<div id="heard"></div><button id="cant">Can't listen now</button>`)+`<input id="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type what you hear" placeholder="Type it in English letters"><p class="hint">Close spellings count, so just write what it sounds like.</p>`;
+  if(x.k=='talk')h=bub(`<div class="row" style="margin:0">${sayBtn(x.b)}<div>${word}<b class="en">${esc(x.b.includes(' ')?full(x.e):cap(x.e))}</b></div></div>`)+`<div class="row talk"><button id="mic"></button><button id="mine" hidden>Play mine</button></div><p class="hint" id="talkmsg" role="status"></p><button id="notalk">Can’t speak now</button><p class="hint small">Your recording stays on this device and is deleted when you move on.</p>`;
   if(x.k=='pairs'){x.l??=mix(x.a.map((_,i)=>i));x.m??=mix(x.a.map((_,i)=>i));h=`<div class="opts">${x.l.map((l,i)=>`<button class="op" data-pair="b${l}" aria-pressed="false">${bn(x.a[l].b,x.a[l])}</button><button class="op" data-pair="e${x.m[i]}" aria-pressed="false">${esc(x.a[x.m[i]].e)}</button>`).join('')}</div>`}
   app.innerHTML=`<main id="play"><div class="ptop"><button id="x" aria-label="Leave lesson">×</button><div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${Math.round(P.i/P.q.length*100)}"><i style="width:${P.i/P.q.length*100}%"></i></div>${P.test!=null?`<span class="left">Mistakes ${P.wrong} of ${PASS}</span>`:''}</div>
   <section class="ex"><h2 tabindex="-1">${x.again?'Try this one again':TITLE[x.k]}</h2>${h}</section>
   <div class="foot" aria-live="polite"><div><p></p><button class="go" id="next">${CARD[x.k]?'Got it':'Check'}</button></div></div></main>`;
-  if(x.k=='build')tiles();ready();$('h2',app).focus({preventScroll:true})}
-function ready(){const x=P.q[P.i];$('#next').disabled=!(checked||CARD[x.k]||(x.k=='build'?tray.length:x.k=='pairs'?false:x.k=='type'?$('#ans').value.trim():pick!=null))}
+  if(x.k=='build')tiles();if(x.k=='talk')paintTalk();ready();$('h2',app).focus({preventScroll:true})}
+function ready(){const x=P.q[P.i];$('#next').disabled=x.k=='talk'?!take?.url:!(checked||CARD[x.k]||(x.k=='build'?tray.length:x.k=='pairs'?false:x.k=='type'?$('#ans').value.trim():pick!=null))}
 function tiles(){const x=P.q[P.i],l=x.to=='b'?' lang="bn"':'',t=(i,a)=>`<button class="op" ${a}="${i}"${l}>${esc(x.tiles[i])}${x.to=='b'&&S.rom?`<span class="rom">${esc(R[x.tiles[i]])}</span>`:''}</button>`;
   $('.tray').innerHTML=tray.map(i=>t(i,'data-out')).join('');$('.bank').innerHTML=x.tiles.map((_,i)=>tray.includes(i)?'':t(i,'data-in')).join('');ready()}
 function verdict(ok,title,line){checked=true;if(P.q[P.i].k!='pairs')player.pause();fx(ok?'good':'bad');const f=$('.foot');f.classList.add(ok?'good':'bad');$('p',f).innerHTML=`<strong>${esc(title)}</strong>${line}`;$('#next').textContent='Continue';ready();$('#next').focus()}
@@ -436,7 +458,9 @@ function draw(){P?drawPlay():view=='abc'?drawAbc():view=='words'?drawWords():dra
 
 // ---- Events
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.say)return void say(d.say);
+ if(d.say){stopRec();mine.pause();return void say(d.say)}
+ if(b.id=='mic')return void record();
+ if(b.id=='mine'){player.pause();mine.currentTime=0;return void mine.play().catch(()=>msg('That recording would not play. Please record again.'))}
  const bn=S.tapsay!==false&&choiceText(d);if(bn)say(bn);else if(b.id!='next'||checked||CARD[P?.q[P.i]?.k])fx('tap');
  if(d.view){view=d.view;draw();scrollTo(0,0)}
  else if(d.test)skipTest(+d.test);
@@ -451,9 +475,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(b.id=='bkx')$('#bk').close();
  else if(b.id=='copy'){const c=$('#code');try{await navigator.clipboard.writeText(c.value);$('#bkmsg').textContent='Copied.'}catch{c.focus();c.select();$('#bkmsg').textContent='Press and hold the selected code to copy it.'}}
  else if(b.id=='restore'){if(fromCode($('#incode').value)){$('#bk').close();draw();msg('Progress restored.')}else $('#bkmsg').textContent='That code does not look right. Copy all of it, starting with BAGH1.'}
- else if(b.id=='x')$('#quit').showModal();
+ else if(b.id=='notalk')noTalk();
+ else if(b.id=='x'){stopRec();$('#quit').showModal()}
  else if(b.id=='stay')$('#quit').close();
- else if(b.id=='leave'){$('#quit').close();P=null;draw()}
+ else if(b.id=='leave'){$('#quit').close();dropTake();P=null;draw()}
  else if(b.id=='cant'){$('#heard').innerHTML=`<div class="big" lang="bn">${esc(P.q[P.i].b)}</div>${P.q[P.i].k=='type'?esc(cap(P.q[P.i].e)):`<span class="rom">${esc(P.q[P.i].r)}</span>`}`;b.hidden=true}
  else if(d.pick&&!checked){pick=+d.pick;$$('[data-pick]').forEach((o,i)=>o.setAttribute('aria-pressed',i===pick));ready()}
  else if(d.in&&!checked){tray.push(+d.in);tiles()}
