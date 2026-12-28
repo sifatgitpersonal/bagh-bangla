@@ -78,6 +78,12 @@ label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500}in
 .foot>div{max-width:728px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .foot p{flex:1 1 240px}.foot strong{font-size:21px;display:block}.foot.good strong{color:var(--ok)}.foot.bad strong{color:var(--no)}
 .gloss{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gloss span{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 14px;text-align:center;line-height:1.35}.gloss b{display:block;font-size:24px}.gloss small{display:block;font-size:15px;color:var(--soft)}
+.gap{display:inline-block;min-width:1.6em;text-align:center;border-bottom:3px solid var(--pink);color:var(--pink)}.rom .gap{border-width:2px}.opts.one{grid-template-columns:minmax(0,1fr)}.line{display:flex;gap:12px;align-items:center}.line>svg{width:56px;flex:none}.line .row{margin:0;flex-wrap:nowrap}.line b{font-size:22px;line-height:1.35;display:block}.line.me{justify-content:flex-end}.line.me .bub{background:var(--okbg)}#ans{width:100%;height:58px;font-size:22px;font-family:inherit;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:0 16px}
+.whole{border-top:2px solid var(--line);padding-top:8px}.whole .big{line-height:1.2}@media(max-width:640px){.ex:has(.whole){padding-top:4px;gap:12px}.ex:has(.whole) .gloss{gap:6px}.ex:has(.whole) .gloss span{padding:3px 9px;line-height:1.25;font-size:15px}.ex:has(.whole) .gloss b{font-size:20px}.ex:has(.whole) .gloss small{font-size:14px}.ex:has(.whole) .big{font-size:23px}.ex:has(.whole) .ask>svg{width:60px}.ex:has(.whole) .bub{padding:10px 14px}.ex:has(.whole) .ask{gap:12px}}
+.line .rom,.line .en{display:block}.line .en{font-weight:600;margin-top:2px}
+.tik.lock{background:transparent;box-shadow:none;border:2px dashed var(--line);color:var(--soft)}.tik.lock::before{border-color:transparent}.pad{position:absolute;right:14px;top:14px;width:22px}.skip{border:2px solid currentColor;border-radius:12px;padding:6px 14px;font-size:16px}.skip:active{opacity:.6}.left{font-weight:600;white-space:nowrap}
+.norom #list .rom{display:none}
+.part{font:800 22px "Baloo Da 2",sans-serif;margin-bottom:10px}.due{background:var(--sea);color:#fff;padding-block:22px}.due .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}.due h2{font-size:26px}
 .hint{max-width:58ch;font-size:19px}.glyph{font-size:76px;line-height:1.3}.alt{margin-left:8px;text-decoration:underline;text-underline-offset:4px}.steps{margin-bottom:34px}.steps .tik{background:var(--pick)}.steps .tik.next{background:var(--pink)}
 .end{text-align:center;align-items:center;justify-content:center}.end svg{width:210px}.end dl{display:flex;gap:34px;margin:0}.end dd{margin:0;font:800 38px/1 "Baloo Da 2",sans-serif}
 dialog textarea{width:100%;font:16px/1.4 ui-monospace,monospace;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px;resize:vertical;margin-bottom:10px;overflow-wrap:anywhere}dialog{max-height:92vh;overflow:auto;border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:26px;max-width:min(400px,90vw)}dialog::backdrop{background:#0009}dialog p{margin:8px 0 18px}
@@ -123,15 +129,53 @@ const C=[
 {p:"Cox's Bazar",t:'Talk about the day',w:W('আজ~aj~today|সকাল~shokal~morning|রাত~rat~night|সমুদ্র~shomudro~sea|বৃষ্টি~brishti~rain|সুন্দর~shundor~beautiful|বড়~boro~big|গরম~gorom~hot'),
  s:W('সমুদ্র খুব সুন্দর~shomudro khub shundor~the sea is very beautiful|আজ খুব গরম~aj khub gorom~today is very hot|কাল বৃষ্টি হবে~kal brishti hobe~it will rain tomorrow|আমি বাংলা শিখছি~ami bangla shikhchhi~I am learning Bangla'),
  n:'Kal means both “tomorrow” and “yesterday”. The verb tells you which: hobe is “will be”, so kal brishti hobe is about tomorrow.'}];
+// ---- Part 2. Each stop adds one pattern. w: words. s: Bangla~romanised~English~which word is blanked~other choices.
+// g: the pattern card. d: a conversation as question / right reply / two wrong replies.
+const S2=s=>s.split('|').map(x=>{const[b,r,e,i,o]=x.split('~');return{b,r,e,i:+i,alt:o.split(',').map(y=>{const[b,r]=y.split(':');return{b,r}})}});
+C.push(
+{p:'Rajshahi',t:'Say who does what',w:W('সে~shey~he, she|তারা~tara~they|আপনি~apni~you (polite)|আম~am~mango|দুধ~dudh~milk|বই~boi~book|কাজ~kaj~work|প্রতিদিন~protidin~every day'),
+ g:{t:'The verb ending tells you who',x:'Bangla changes the end of the verb to match the person. Learn these four endings and you can use them with almost every verb.',r:W('আমি খাই~ami khai~I eat|তুমি খাও~tumi khao~you eat|সে খায়~shey khay~he or she eats|আপনি খান~apni khan~you eat (polite)')},
+ s:S2('সে আম খায়~shey am khay~she eats mangoes~2~খাই:khai,খাও:khao|তুমি দুধ খাও~tumi dudh khao~you drink milk~2~খায়:khay,খান:khan|আপনি চা খান~apni cha khan~you drink tea~2~খাই:khai,খাও:khao|তারা ভাত খায়~tara bhat khay~they eat rice~2~খাই:khai,খান:khan|আমি বই পড়ি~ami boi pori~I read books~2~পড়ে:pore,পড়ো:poro|সে বই পড়ে~shey boi pore~she reads books~2~পড়ি:pori,পড়ো:poro|তুমি কি কাজ করো~tumi ki kaj koro~do you work~3~করি:kori,করে:kore|আমি প্রতিদিন কাজ করি~ami protidin kaj kori~I work every day~3~করো:koro,করে:kore'),
+ d:[W('তুমি কি আম খাও?~tumi ki am khao?~Do you eat mangoes?|হ্যাঁ, আমি প্রতিদিন আম খাই~hyã, ami protidin am khai~yes, I eat mangoes every day|সে বই পড়ে~shey boi pore~she reads books|আমি ভালো আছি~ami bhalo achhi~I am well'),W('তোমার ভাই কি আম খায়?~tomar bhai ki am khay?~Does your brother eat mangoes?|না, সে দুধ খায়~na, shey dudh khay~no, he drinks milk|তুমি দুধ খাও~tumi dudh khao~you drink milk|আমি বই পড়ি~ami boi pori~I read books')],
+ n:'Shey means “he” or “she”, like o at the second stop. It sounds a little like the English “shay”. Rajshahi is famous for its mangoes.'},
+{p:'Bogura',t:'Say no',w:W('না~na~no, not|দই~doi~yoghurt|মাংস~mangsho~meat|সবজি~shobji~vegetables|ঝাল~jhal~spicy|এটা~eta~this|আর~ar~and|কখনো~kokhono~ever'),
+ g:{t:'“Not” goes after the verb',x:'To say you don’t do something, put na after the verb. To say something isn’t there, or that you don’t have it, use nei in place of achhe.',r:W('আমি খাই~ami khai~I eat|আমি খাই না~ami khai na~I don’t eat|বোন আছে~bon achhe~there is a sister|বোন নেই~bon nei~there is no sister')},
+ s:S2('আমি মাছ খাই না~ami machh khai na~I don’t eat fish~3~নেই:nei,আছে:achhe|আমার বোন নেই~amar bon nei~I don’t have a sister~2~আছে:achhe,খাই:khai|সে মাংস খায় না~shey mangsho khay na~she doesn’t eat meat~2~খাই:khai,খাও:khao|পানি নেই~pani nei~there is no water~1~আছে:achhe,খাই:khai|আমি দই চাই না~ami doi chai na~I don’t want yoghurt~3~নেই:nei,আছে:achhe|আমি ঝাল খাই না~ami jhal khai na~I don’t eat spicy food~2~খায়:khay,খান:khan|এটা ভালো না~eta bhalo na~this is not good~2~আছে:achhe,আর:ar|সে কখনো মাংস খায় না~shey kokhono mangsho khay na~she never eats meat~1~প্রতিদিন:protidin,আর:ar'),
+ d:[W('তুমি কি মাংস খাও?~tumi ki mangsho khao?~Do you eat meat?|না, আমি মাংস খাই না~na, ami mangsho khai na~no, I don’t eat meat|পানি নেই~pani nei~there is no water|এটা ভালো না~eta bhalo na~this is not good'),W('তুমি কি মাছ খাও?~tumi ki machh khao?~Do you eat fish?|হ্যাঁ, আমি মাছ আর ভাত খাই~hyã, ami machh ar bhat khai~yes, I eat fish and rice|আমার বোন নেই~amar bon nei~I don’t have a sister|সে মাংস খায় না~shey mangsho khay na~she doesn’t eat meat')],
+ n:'Kokhono … na together mean “never”. Bogura is known across Bangladesh for its sweet yoghurt, doi.'},
+{p:'Mymensingh',t:'Say whose it is',w:W('ঘর~ghor~room|দোকান~dokan~shop|শহর~shohor~city|স্কুল~skul~school|ফোন~phon~phone|বাজার~bajar~market|কার~kar~whose|তার~tar~his, her'),
+ g:{t:'Add -r or -er for “’s”',x:'After a vowel, add -r. After a consonant, add -er. A few short words ending in a vowel, such as bhai and ma, take -yer.',r:W('বাবার~babar~father’s|বন্ধুর~bondhur~friend’s|বোনের~boner~sister’s|ভাইয়ের~bhaiyer~brother’s')},
+ s:S2('এটা আমার বোনের ফোন~eta amar boner phon~this is my sister’s phone~2~বোন:bon,বাবার:babar|এটা আমার ভাইয়ের বাড়ি~eta amar bhaiyer bari~this is my brother’s house~2~ভাই:bhai,বোনের:boner|আমার বাবার দোকান আছে~amar babar dokan achhe~my father has a shop~1~বাবা:baba,ভাইয়ের:bhaiyer|এটা কার বই~eta kar boi~whose book is this~1~তার:tar,আমার:amar|তোমার বন্ধুর নাম কী~tomar bondhur nam ki~what is your friend’s name~1~বন্ধু:bondhu,বোনের:boner|তার ঘর বড়~tar ghor boro~his room is big~0~সে:shey,কার:kar|আমার শহরের নাম ঢাকা~amar shohorer nam Dhaka~my city’s name is Dhaka~1~শহর:shohor,স্কুলের:skuler|এটা আমার স্কুলের বই~eta amar skuler boi~this is my school book~2~স্কুল:skul,শহরের:shohorer'),
+ d:[W('এটা কার ফোন?~eta kar phon?~Whose phone is this?|এটা আমার বোনের ফোন~eta amar boner phon~this is my sister’s phone|আমার বাবার দোকান আছে~amar babar dokan achhe~my father has a shop|এটা কার বই~eta kar boi~whose book is this'),W('তোমার বোনের নাম কী?~tomar boner nam ki?~What is your sister’s name?|তার নাম রিনা~tar nam Rina~her name is Rina|আমার শহরের নাম ঢাকা~amar shohorer nam Dhaka~my city’s name is Dhaka|তার ঘর বড়~tar ghor boro~his room is big')],
+ n:'You already know three of these: amar, tomar and tar are simply “I”, “you” and “he or she” with the same -r ending.'},
+{p:'Chattogram',t:'Say what is happening',w:W('এখন~ekhon~now|রাস্তা~rasta~road|অফিস~ophish~office|হাসপাতাল~hashpatal~hospital|গান~gan~song|রান্না~ranna~cooking|জাহাজ~jahaj~ship|বন্দর~bondor~port'),
+ g:{t:'“Am doing”, and “at” or “to”',x:'For something happening now, the verb gets a chh sound before its ending. For “at”, “in” or “to” a place, add -e after a consonant and usually -te after a vowel.',r:W('আমি যাচ্ছি~ami jachchhi~I am going|তুমি যাচ্ছো~tumi jachchho~you are going|সে যাচ্ছে~shey jachchhe~he or she is going|বাজারে~bajare~to or at the market|বাড়িতে~barite~at home')},
+ s:S2('আমি বাজারে যাচ্ছি~ami bajare jachchhi~I am going to the market~2~যাচ্ছো:jachchho,যাচ্ছে:jachchhe|তুমি কোথায় যাচ্ছো~tumi kothay jachchho~where are you going~2~যাচ্ছি:jachchhi,যাচ্ছে:jachchhe|আমি এখন বাড়িতে আছি~ami ekhon barite achhi~I am at home now~2~বাড়ি:bari,বাজারে:bajare|সে অফিসে কাজ করছে~shey ophishe kaj korchhe~she is working at the office~1~অফিস:ophish,বন্দরে:bondore|মা রান্না করছেন~ma ranna korchhen~mother is cooking~2~যাচ্ছি:jachchhi,আছি:achhi|তারা গান গাইছে~tara gan gaichhe~they are singing~2~যাচ্ছে:jachchhe,আসছে:ashchhe|জাহাজ বন্দরে আসছে~jahaj bondore ashchhe~the ship is coming to the port~2~করছে:korchhe,গাইছে:gaichhe|সে হাসপাতালে আছে~shey hashpatale achhe~she is at the hospital~1~হাসপাতাল:hashpatal,অফিসে:ophishe'),
+ d:[W('তুমি কোথায় যাচ্ছো?~tumi kothay jachchho?~Where are you going?|আমি বাজারে যাচ্ছি~ami bajare jachchhi~I am going to the market|তারা গান গাইছে~tara gan gaichhe~they are singing|মা রান্না করছেন~ma ranna korchhen~mother is cooking'),W('তোমার মা কী করছেন?~tomar ma ki korchhen?~What is your mother doing?|মা এখন রান্না করছেন~ma ekhon ranna korchhen~mother is cooking now|আমি এখন বাড়িতে আছি~ami ekhon barite achhi~I am at home now|জাহাজ বন্দরে আসছে~jahaj bondore ashchhe~the ship is coming to the port')],
+ n:'Korchhen is the polite ending, used here for a mother. Chattogram, also called Chittagong, is the country’s main port.'},
+{p:'Rangamati',t:'Say what happened',w:W('গতকাল~gotokal~yesterday|পাহাড়~pahar~hill|নৌকা~nouka~boat|আমরা~amra~we|ছবি~chhobi~picture|কাপড়~kapor~clothes|অনেক~onek~many, a lot|ছোট~chhoto~small'),
+ g:{t:'Past endings',x:'The past has an l sound: -lam for I and we, -le for you, -lo for he, she and they, -len for polite.',r:W('আমি গেলাম~ami gelam~I went|তুমি গেলে~tumi gele~you went|সে গেল~shey gelo~he or she went|আপনি গেলেন~apni gelen~you went (polite)')},
+ s:S2('আমি গতকাল পাহাড়ে গেলাম~ami gotokal pahare gelam~I went to the hills yesterday~3~গেলে:gele,গেল:gelo|সে বাড়ি গেল~shey bari gelo~she went home~2~গেলাম:gelam,গেলে:gele|আপনি কোথায় গেলেন~apni kothay gelen~where did you go~2~গেলাম:gelam,গেল:gelo|আমি একটা নৌকা দেখলাম~ami ekta nouka dekhlam~I saw a boat~3~দেখল:dekhlo,কিনলে:kinle|তুমি কী কিনলে~tumi ki kinle~what did you buy~2~কিনলাম:kinlam,দেখল:dekhlo|আমি কাপড় কিনলাম~ami kapor kinlam~I bought clothes~2~কিনলে:kinle,গেলে:gele|আমরা ভাত খেলাম~amra bhat khelam~we ate rice~2~খাই:khai,কিনলে:kinle|সে অনেক ছবি দেখল~shey onek chhobi dekhlo~she saw many pictures~3~দেখলাম:dekhlam,কিনলে:kinle'),
+ d:[W('তুমি গতকাল কোথায় গেলে?~tumi gotokal kothay gele?~Where did you go yesterday?|আমি পাহাড়ে গেলাম~ami pahare gelam~I went to the hills|আমরা ভাত খেলাম~amra bhat khelam~we ate rice|আমি কাপড় কিনলাম~ami kapor kinlam~I bought clothes'),W('তুমি কী কিনলে?~tumi ki kinle?~What did you buy?|আমি একটা ছোট নৌকা কিনলাম~ami ekta chhoto nouka kinlam~I bought a small boat|সে বাড়ি গেল~shey bari gelo~she went home|সে অনেক ছবি দেখল~shey onek chhobi dekhlo~she saw many pictures')],
+ n:'In conversation you will also hear a longer past, giyechhilam, for “I went”. The short forms here are the place to start.'},
+{p:'Kuakata',t:'Make plans',w:W('আগামীকাল~agamikal~tomorrow|বিকাল~bikal~afternoon|পরে~pore~later|কখন~kokhon~when|সূর্য~shurjo~sun|সময়~shomoy~time|কারণ~karon~because|তাই~tai~so'),
+ g:{t:'Future endings, and longer sentences',x:'The future has a b sound: -bo for I and we, -be for you, he, she and they, -ben for polite. Join two short sentences with kintu (but), karon (because) or tai (so).',r:W('আমি যাব~ami jabo~I will go|তুমি যাবে~tumi jabe~you will go|আপনি যাবেন~apni jaben~you will go (polite)|কিন্তু~kintu~but')},
+ s:S2('আমি আগামীকাল ঢাকা যাব~ami agamikal Dhaka jabo~I will go to Dhaka tomorrow~3~যাবে:jabe,গেলাম:gelam|তুমি কি আসবে~tumi ki ashbe~will you come~2~আসব:ashbo,আসবেন:ashben|আপনি কখন আসবেন~apni kokhon ashben~when will you come~2~আসব:ashbo,আসবে:ashbe|সে পরে খাবে~shey pore khabe~she will eat later~2~খাই:khai,আসব:ashbo|আমরা সূর্য দেখব~amra shurjo dekhbo~we will see the sun~2~খাবে:khabe,আসবেন:ashben|আমি যাব কিন্তু সে যাবে না~ami jabo kintu shey jabe na~I will go but she won’t go~2~কারণ:karon,তাই:tai|আমি যাব না কারণ আমার সময় নেই~ami jabo na karon amar shomoy nei~I won’t go because I don’t have time~3~কিন্তু:kintu,তাই:tai|আজ গরম তাই আমি বাড়িতে থাকব~aj gorom tai ami barite thakbo~today is hot so I will stay home~2~কিন্তু:kintu,কারণ:karon'),
+ d:[W('তুমি কি আগামীকাল আসবে?~tumi ki agamikal ashbe?~Will you come tomorrow?|হ্যাঁ, আমি বিকালে আসব~hyã, ami bikale ashbo~yes, I will come in the afternoon|সে পরে খাবে~shey pore khabe~she will eat later|আমরা সূর্য দেখব~amra shurjo dekhbo~we will see the sun'),W('রিনা কি আসবে?~Rina ki ashbe?~Will Rina come?|না, কারণ তার সময় নেই~na, karon tar shomoy nei~no, because she doesn’t have time|আপনি কখন আসবেন~apni kokhon ashben~when will you come|আমি আগামীকাল ঢাকা যাব~ami agamikal Dhaka jabo~I will go to Dhaka tomorrow')],
+ n:'Kal can mean tomorrow or yesterday, so agamikal and gotokal make it clear. At Kuakata you can see the sun rise and set over the same sea.'});
 const L=s=>s.split(' ').map(x=>{const[b,r]=x.split(':');return{b,r,e:r}});
 const VOW=L('অ:o আ:a ই:i ঈ:i উ:u ঊ:u ঋ:ri এ:e ঐ:oi ও:o ঔ:ou');
 const CON=L('ক:k খ:kh গ:g ঘ:gh ঙ:ng চ:ch ছ:chh জ:j ঝ:jh ঞ:n ট:ṭ ঠ:ṭh ড:ḍ ঢ:ḍh ণ:n ত:t থ:th দ:d ধ:dh ন:n প:p ফ:ph ব:b ভ:bh ম:m য:j র:r ল:l শ:sh ষ:sh স:sh হ:h ড়:ṛ ঢ়:ṛh য়:y');
 // What each word in the sentences means on its own
-const G=Object.fromEntries('আমি~I|ভালো~good, well|আছি~am|তুমি~you|কেমন~how|আছো~are|আমার~my|নাম~name|রিনা~Rina|তোমার~your|কী~what|ও~he, she|ভাই~brother|বন্ধু~friend|একটা~a, one|বোন~sister|আছে~there is|মা~mother|আছেন~is (polite)|ভাত~rice|খাই~eat, drink|চা~tea|পানি~water|চাই~want|কি~makes a question|মাছ~fish|খাও~eat, drink|এটার~of this|দাম~price|কত~how much|তিনটা~three|রুটি~flatbread|দুইটা~two|ডিম~egg|দিন~please give|একটু~a little|কমান~please lower|বাস~bus|কোথায়~where|ডানে~to the right|যান~go|এখানে~here|থামুন~stop|ঢাকা~Dhaka|যাব~will go|সমুদ্র~sea|খুব~very|সুন্দর~beautiful|আজ~today|গরম~hot|কাল~tomorrow|বৃষ্টি~rain|হবে~will be|বাংলা~Bangla|শিখছি~am learning'.split('|').map(x=>x.split('~')));
+const G=Object.fromEntries('আমি~I|ভালো~good, well|আছি~am|তুমি~you|কেমন~how|আছো~are|আমার~my|নাম~name|রিনা~Rina|তোমার~your|কী~what|ও~he, she|ভাই~brother|বন্ধু~friend|একটা~a, one|বোন~sister|আছে~there is|মা~mother|আছেন~is (polite)|ভাত~rice|খাই~eat, drink|চা~tea|পানি~water|চাই~want|কি~makes a question|মাছ~fish|খাও~eat, drink|এটার~of this|দাম~price|কত~how much|তিনটা~three|রুটি~flatbread|দুইটা~two|ডিম~egg|দিন~please give|একটু~a little|কমান~please lower|বাস~bus|কোথায়~where|ডানে~to the right|যান~go|এখানে~here|থামুন~stop|ঢাকা~Dhaka|যাব~will go|সমুদ্র~sea|খুব~very|সুন্দর~beautiful|আজ~today|গরম~hot|কাল~tomorrow|বৃষ্টি~rain|হবে~will be|বাংলা~Bangla|শিখছি~am learning|সে~he, she|তারা~they|আপনি~you (polite)|আম~mango|দুধ~milk|বই~book|কাজ~work|প্রতিদিন~every day|খায়~eats, drinks|খান~eat, drink (polite)|পড়ি~read|পড়ে~reads|করো~do|করি~do|না~no, not|দই~yoghurt|মাংস~meat|ঝাল~spicy|এটা~this|আর~and|কখনো~ever|নেই~is not there|বোনের~sister’s|ফোন~phone|ভাইয়ের~brother’s|বাড়ি~house|বাবার~father’s|দোকান~shop|কার~whose|বন্ধুর~friend’s|তার~his, her|ঘর~room|বড়~big|শহরের~city’s|স্কুলের~school’s|বাজারে~to the market|যাচ্ছি~am going|যাচ্ছো~are going|এখন~now|বাড়িতে~at home|অফিসে~at the office|করছে~is doing|রান্না~cooking|করছেন~is doing (polite)|গান~song|গাইছে~are singing|জাহাজ~ship|বন্দরে~to the port|আসছে~is coming|হাসপাতালে~at the hospital|গতকাল~yesterday|পাহাড়ে~to the hills|গেলাম~went|গেল~went|গেলেন~went (polite)|নৌকা~boat|দেখলাম~saw|কিনলে~bought|কাপড়~clothes|কিনলাম~bought|আমরা~we|খেলাম~ate|অনেক~many|ছবি~picture|দেখল~saw|আগামীকাল~tomorrow|আসবে~will come|কখন~when|আসবেন~will come (polite)|পরে~later|খাবে~will eat|সূর্য~sun|দেখব~will see|কিন্তু~but|যাবে~will go|কারণ~because|সময়~time|তাই~so|থাকব~will stay'.split('|').map(x=>x.split('~')));
 const R={};for(const x of C.flatMap(u=>u.s)){const r=x.r.split(' ');x.b.split(' ').forEach((t,i)=>R[t]=r[i])}
 // Lessons per stop. The first two stops go slowly: two or three new words at a time.
 const SLOW=2;
-const LES=C.map((c,u)=>{const w=c.w,h=Math.ceil(w.length/2),a=Math.ceil(h/2),b=h+Math.ceil((w.length-h)/2);
+const PART2=6;
+// What each stop is, so a place name is never mistaken for a Bangla word being taught
+const PLACE=['a mangrove forest','a river city in the south','the historic heart of the capital','a town in tea country','a city in the northeast','a beach town','a city known for its mangoes','a city known for its yoghurt','a city in the north','the main port city','a lakeside town in the hills','a beach town in the south'];
+const LES=C.map((c,u)=>{if(u>=PART2)return[['First words',c.w.slice(0,4),c.w.slice(0,3).map(x=>x.e).join(', ')],['More words',c.w.slice(4),c.w.slice(4,7).map(x=>x.e).join(', ')],['The pattern',c.s.slice(0,4),c.g.t],['Build it',c.s.slice(0,4),c.s[1].e],['Listen and type',c.s.slice(4),c.s[5].e],['A conversation',c.s.slice(4),c.d[0][0].e]].map(([t,x,sub],n)=>({id:u+'-'+n,u,n,t,x,sub}));
+  const w=c.w,h=Math.ceil(w.length/2),a=Math.ceil(h/2),b=h+Math.ceil((w.length-h)/2);
   return(u<SLOW?[['','First words',0,a],['b','Next words',a,h],['','More words',h,b],['b','Last words',b,w.length],['','Two sentences',0,2],['b','Two more sentences',2,4]]
    :[['','First words',0,h],['','More words',h,w.length],['','Put it together',0,4]]).map(([x,t,from,to],i)=>{const n=u<SLOW?i>>1:i;return{id:u+'-'+n+x,u,n,t,from,to,slow:u<SLOW,x:n==2?c.s.slice(from,to):w.slice(from,to)}})});
 const BY=Object.fromEntries(LES.flat().map(l=>[l.id,l]));
@@ -163,6 +207,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const day=(back=0)=>{const d=new Date();d.setDate(d.getDate()-back);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
+// An English meaning written as a proper sentence
+const full=s=>cap(s)+(/[.?!]$/.test(s)?'':/^(how|what|where|when|whose|do|does|will you|will rina)\b/i.test(s)?'?':'.');
 const bagh='<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#bagh"/></svg>';
 const spk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15 9q3 3 0 6M18 6q6 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 let mt;const msg=t=>{const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,3500)};
@@ -171,34 +217,44 @@ let mt;const msg=t=>{const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeo
 const KEY='bagh-bangla-1',GOAL=30;
 // Before v2, one ticket covered what is now two at the early stops: keep both stamped
 const up=d=>{d={...d,done:{...d.done}};if(d.v!==2){for(const i of['0-0','0-1','0-2','1-0','1-1','1-2'])if(d.done[i])d.done[i+'b']??=d.done[i];d.v=2}return d};
-const blank=()=>({v:2,done:{},days:{},miss:{},rom:true});
+const blank=()=>({v:2,done:{},days:{},miss:{},lv:{},due:{},skip:{},rom:true});
 let S=blank(),cloud=null,timer;
 try{S={...S,...up(JSON.parse(localStorage.getItem(KEY)||'{}'))}}catch{}
-let kept=true;const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{kept=false}};
+const SWITCHES=['rom','tapsay','sfx','openall'];let kept=true;const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{kept=false}};
 try{localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test')}catch{kept=false}
 const push=()=>{clearTimeout(timer);timer=setTimeout(()=>cloud?.set(JSON.parse(JSON.stringify(S))).catch(()=>msg('Progress is saved on this device only right now.')),500)};
 const save=()=>{local();push()};
+// ---- Timed review. lv: how well an item is known. due: the day number it should come back.
+const GAPS=[1,3,7,14,30,60],today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const plan=(b,lv)=>{S.lv[b]=lv;S.due[b]=today()+GAPS[lv]};
+const dueNow=()=>Object.keys(S.due).filter(b=>FIND[b]&&S.due[b]<=today()).sort((a,b)=>S.due[a]-S.due[b]||(S.lv[a]||0)-(S.lv[b]||0));
+// People who finished lessons before review existed: their words are ready to review now
+const seed=()=>{for(const id in S.done)for(const x of BY[id]?.x||[])if(S.due[x.b]==null){S.lv[x.b]=0;S.due[x.b]=today()}};
+seed();
 const total=()=>Object.values(S.days).reduce((a,b)=>a+b,0);
 const streak=()=>{let n=0,i=S.days[day()]?0:1;while(S.days[day(i++)])n++;return n};
 const most=(a={},b={})=>{const o={...a};for(const k in b)o[k]=Math.max(o[k]||0,b[k]);return o};
 // Progress code: a copy of the record as plain text, merged (never overwritten) on restore
-const toCode=()=>'BAGH1.'+btoa(unescape(encodeURIComponent(JSON.stringify({v:2,done:S.done,days:S.days,miss:S.miss}))));
+const toCode=()=>'BAGH1.'+btoa(unescape(encodeURIComponent(JSON.stringify({v:2,done:S.done,days:S.days,miss:S.miss,lv:S.lv,due:S.due,skip:S.skip}))));
 function fromCode(t){try{t=t.replace(/\s/g,'');if(!t.startsWith('BAGH1.'))return false;const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(6)))));
   const ok=(o,test,max)=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>test(k)&&Number.isInteger(v)&&v>0&&v<=max));
-  S={...S,done:most(S.done,ok(d.done,k=>BY[k]||/^L-\d+$/.test(k)&&STEPS[k.slice(2)],1e4)),days:most(S.days,ok(d.days,k=>/^\d{4}-\d\d-\d\d$/.test(k),1e5)),miss:most(S.miss,ok(d.miss,k=>FIND[k],5))};save();return true}catch{return false}}
+  S={...S,done:most(S.done,ok(d.done,k=>BY[k]||/^L-\d+$/.test(k)&&STEPS[k.slice(2)],1e4)),days:most(S.days,ok(d.days,k=>/^\d{4}-\d\d-\d\d$/.test(k),1e5)),miss:most(S.miss,ok(d.miss,k=>FIND[k],5)),lv:most(S.lv,ok(d.lv,k=>FIND[k],5)),due:most(S.due,ok(d.due,k=>FIND[k],today()+60)),skip:most(S.skip,ok(d.skip,k=>/^\d+$/.test(k)&&C[k],1))};seed();save();return true}catch{return false}}
 async function connect(){try{
   const c=window.claude;if(!c?.use)return;
   const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;
   const id=await user.id();if(!id)return;
   const doc=db.doc('data/users/'+id+'/progress'),snap=await doc.get();
   if(snap.metadata?.fromCache)return;
-  if(snap.exists){const d=up(snap.data());S={...S,done:most(S.done,d.done),days:most(S.days,d.days),miss:most(S.miss,d.miss)};local()}
+  if(snap.exists){const d=up(snap.data());S={...S,done:most(S.done,d.done),days:most(S.days,d.days),miss:most(S.miss,d.miss),lv:most(S.lv,d.lv),due:most(S.due,d.due),skip:most(S.skip,d.skip)};
+    // Switches: whichever device changed them last wins
+    if((d.set||0)>=(S.set||0))for(const k of[...SWITCHES,'set'])if(d[k]!=null)S[k]=d[k];
+    seed();local()}
   cloud=doc;push();if(!P)draw()}catch{}}
 
 // ---- Audio: ready-made clips in audio.json first ({t: Bangla text, a: base64 MP3}), then a Bangla voice on the device, then the hosted voice
 const CLIP={},player=new Audio();
 const clips=fetch('audio.json').then(r=>r.json()).then(a=>{for(const x of a)CLIP[x.t]=x.a}).catch(()=>{});
-async function clip(text){const k=nf(text);if(!CLIP[k])await Promise.race([clips,new Promise(r=>setTimeout(r,4000))]);
+async function clip(text){const k=nf(text.replace(/[?,।]/g,''));if(!CLIP[k])await Promise.race([clips,new Promise(r=>setTimeout(r,4000))]);
   const c=CLIP[k];if(!c)return false;window.speechSynthesis?.cancel();
   const old=player.src;player.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(c),x=>x.charCodeAt(0))],{type:'audio/mpeg'}));if(old)URL.revokeObjectURL(old);
   try{await player.play()}catch(e){if(e.name!='AbortError')throw e}return true}
@@ -222,7 +278,7 @@ const FX={tap:[[520,0,.05]],match:[[780,0,.1]],good:[[660,0,.12],[990,.1,.25]],b
 let ac;const fx=k=>{if(S.sfx===false)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume();const now=ac.currentTime+.01;
   for(const[f,at,len]of FX[k]){const o=ac.createOscillator(),g=ac.createGain(),t=now+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}}catch{}};
 // The Bangla a tapped choice stands for, if any
-const choiceText=d=>{const x=P?.q[P.i];if(!x||checked)return'';if(d.pick)return/speak|find|letter|read/.test(x.k)?aloud(x.o[d.pick].b):'';if(d.in&&x.to=='b')return x.tiles[d.in];if(d.pair?.[0]=='b')return x.a[d.pair.slice(1)].b;return''};
+const choiceText=d=>{const x=P?.q[P.i];if(!x||checked)return'';if(d.pick)return/speak|find|letter|read|fill|chat/.test(x.k)?aloud(x.o[d.pick].b):'';if(d.in&&x.to=='b')return x.tiles[d.in];if(d.pair?.[0]=='b')return x.a[d.pair.slice(1)].b;return''};
 const sayBtn=(b,xl='')=>`<button class="say ${xl}" data-say="${esc(b)}" aria-label="Listen">${spk}</button>`;
 const rom=x=>S.rom?`<span class="rom">${esc(x.r)}</span>`:'';
 
@@ -249,21 +305,43 @@ function letterStep(i){const{g,w}=STEPS[i],og=STEPS.slice(0,i).flatMap(t=>t.g),o
   mix(g).slice(0,3).forEach(x=>q.push({...ex('find',x),o:choices(x,[...og,...g],'b',4)}));
   w.forEach((x,j)=>{q.push(ex('blend',x));const seen=[...ow,...w.slice(0,j+1)];if(seen.length>1)q.push(read(x,seen,3))});
   mix(w).slice(0,3).forEach(x=>q.push(read(x,[...ow,...w],4)));return q}
-function lesson(id){const l=BY[id];if(l.slow)return gentle(l);const{u,n}=l,c=C[u],h=Math.ceil(c.w.length/2),q=[];
+// A missing word to choose, a reply to choose, and a word or sentence to type by ear
+const fill=x=>({...ex('fill',x),i:x.i,ans:x.b.split(' ')[x.i],o:mix([{b:x.b.split(' ')[x.i],r:x.r.split(' ')[x.i],e:x.e},...x.alt.map(y=>({...y,e:x.e}))])}),type=x=>ex('type',x);
+const chat=(d,before)=>({...ex('chat',d[1]),ask:d[0],before,o:mix(d.slice(1))});
+function harder(l){const{u,n}=l,c=C[u],ws=l.x,old=C.slice(0,u).flatMap(k=>k.w),q=[],known=mix(old);
+  if(n<2){known.slice(0,2).forEach(x=>q.push(speak(x,old)));
+    for(let i=0;i<ws.length;i+=2){const two=ws.slice(i,i+2);two.forEach(x=>q.push(ex('new',x)));mix(two).forEach(x=>q.push(mean(x,c.w)))}
+    q.push(pairs(ws));mix(ws).forEach(x=>q.push(speak(x,c.w)));mix(ws).slice(0,2).forEach(x=>q.push(hear(x,c.w)));mix(ws).slice(0,2).forEach(x=>q.push(type(x)))}
+  if(n==2){q.push({k:'rule',g:c.g});ws.forEach(x=>q.push(ex('new',x),fill(x)));mix(c.s).slice(0,4).forEach(x=>q.push(fill(x)))}
+  if(n==3){ws.forEach(x=>q.push(build(x,'e',c.s)));mix(ws).forEach(x=>q.push(build(x,'b',c.s)));const o=mix(C.slice(0,u).flatMap(k=>k.s))[0];q.push(build(o,'b',c.s));mix(ws).slice(0,2).forEach(x=>q.push(type(x)))}
+  if(n==4){ws.forEach(x=>q.push(ex('new',x),hear(x,c.s)));mix(ws).forEach(x=>q.push(fill(x)));mix(ws).slice(0,3).forEach(x=>q.push(type(x)));mix(ws).slice(0,2).forEach(x=>q.push(build(x,'b',c.s)))}
+  if(n==5){q.push(chat(c.d[0],[]),chat(c.d[1],c.d[0].slice(0,2)));mix(ws).slice(0,3).forEach(x=>q.push(build(x,'b',c.s)));q.push(type(mix(c.w)[0]),type(mix(ws)[0]));mix(c.s).slice(0,3).forEach(x=>q.push(fill(x)));q.push(chat(c.d[0],[]),chat(c.d[1],c.d[0].slice(0,2)))}
+  return q}
+function lesson(id){const l=BY[id];if(l.u>=PART2)return harder(l);if(l.slow)return gentle(l);const{u,n}=l,c=C[u],h=Math.ceil(c.w.length/2),q=[];
   if(n<2){const ws=n?c.w.slice(h):c.w.slice(0,h);
     for(let i=0;i<ws.length;i+=2){const two=ws.slice(i,i+2);two.forEach(x=>q.push(ex('new',x)));mix(two).forEach(x=>q.push(mean(x,c.w)))}
     q.push(pairs(ws));mix(ws).slice(0,3).forEach(x=>q.push(speak(x,c.w)));mix(ws).slice(0,2).forEach(x=>q.push(hear(x,c.w)));
     if(n){const x=c.s[0];q.push(ex('new',x),build(x,'e',c.s))}
   }else{for(const x of c.s)q.push(ex('new',x),build(x,'e',c.s));mix(c.s).forEach(x=>q.push(build(x,'b',c.s)));q.push(pairs(c.w));mix(c.w).slice(0,2).forEach(x=>q.push(hear(x,c.w)))}
   return q}
-function begin(id,q,title){P={id,title,q,i:0,n:q.length,wrong:0,first:0};reset();draw();scrollTo(0,0)}
+function begin(id,q,title){P={id,title,q,i:0,n:q.length,wrong:0,first:0,bad:[]};reset();draw();scrollTo(0,0);cue()}
 const reset=()=>{pick=null;tray=[];checked=false;sel=null;solved=0};
 function start(id){if(id[0]=='L'){const i=+id.slice(2);begin(id,letterStep(i),'Letters')}else begin(id,lesson(id),C[BY[id].u].t)}
+// Review gets harder as an item is learned: recognise it, recall it, then type or build it
+// ---- Locks. A lesson opens when the one before it is finished. Passing a skip test opens every stop before the one tested for.
+const isOpen=id=>{const i=ids.indexOf(id),was=ids[i-1];return !!(S.openall||i<1||S.done[id]||S.skip[BY[id].u]||S.done[was]||S.skip[BY[was].u])};
+const stopOpen=u=>isOpen(LES[u][0].id),PASS=2;
+// Ten questions on the earlier stops not finished yet, the nearest ones first
+function skipTest(u){const from=[];for(let k=u-1;k>=0;k--)if(!S.skip[k]&&LES[k].some(l=>!S.done[l.id]))from.push(k);if(!from.length)from.push(u-1);
+  const ws=C.slice(0,u).flatMap(k=>k.w),ss=C.slice(0,u).flatMap(k=>k.s),used=new Set(),take=a=>{const x=mix(a).find(y=>!used.has(y.b));if(x)used.add(x.b);return x},q=[];
+  for(let i=0;q.length<10&&i<60;i++){const c=C[from[i%from.length]],n=q.length%5,x=take(n%2?c.s:c.w);if(x)q.push(n%2?(x.alt&&n==1?fill(x):build(x,'b',ss,2)):n==0?mean(x,ws):speak(x,ws))}
+  begin('test'+u,q,'Skip test');P.test=u;draw()}
+function reviewDue(){const ws=C.flatMap(u=>u.w),ss=C.flatMap(u=>u.s);begin('due',dueNow().slice(0,12).map(b=>{const x=FIND[b],lv=S.lv[b]||0;return ss.includes(x)?build(x,lv?'b':'e',ss):lv<1?mean(x,ws):lv<2?speak(x,ws):lv<3?hear(x,ws):type(x)}),'Review')}
 function review(){const ks=Object.keys(S.miss).filter(b=>FIND[b]).sort((a,b)=>S.miss[b]-S.miss[a]).slice(0,8);
   begin('review',ks.map(b=>{const x=FIND[b],s=C.flatMap(u=>u.s);return s.includes(x)?build(x,'e',s):Math.random()<.5?mean(x,C.flatMap(u=>u.w)):speak(x,C.flatMap(u=>u.w))}),'Tricky words')}
 function letters(set){begin('letters',mix(set).slice(0,8).flatMap(x=>[{...ex('letter',x),o:choices(x,set,'e')}]),'Letters')}
 
-const TITLE={new:'New to you',mean:'What does this mean?',speak:'How do you say this?',hear:'What do you hear?',pairs:'Match the pairs',build:'Build the sentence',letter:'Which sound does it make?',find:'Which letter makes this sound?',glyph:'A new letter',note:'How Bangla writing works',blend:'Read a word, sound by sound',read:'Read this word'},CARD={new:1,glyph:1,note:1,blend:1};
+const TITLE={new:'New to you',mean:'What does this mean?',speak:'How do you say this?',hear:'What do you hear?',pairs:'Match the pairs',build:'Build the sentence',letter:'Which sound does it make?',find:'Which letter makes this sound?',glyph:'A new letter',note:'How Bangla writing works',blend:'Read a word, sound by sound',read:'Read this word',rule:'How it works',fill:'Fill in the missing word',type:'Type what you hear',chat:'Choose a reply'},CARD={rule:1,new:1,glyph:1,note:1,blend:1};
 const chips=(a,j)=>`<div class="gloss">${a.map(([b,r,g],i)=>(i&&j?`<b>${j[i-1]||j[0]}</b>`:'')+`<span><b lang="bn">${esc(b)}</b><small>${esc(r)}</small>${g?esc(g):''}</span>`).join('')}</div>`;
 function drawPlay(){
   if(P.i>=P.q.length)return drawEnd();
@@ -271,7 +349,7 @@ function drawPlay(){
   const bub=(m)=>`<div class="ask">${bagh}<div class="bub">${m}</div></div>`;
   const opts=(f)=>`<div class="opts">${x.o.map((o,i)=>`<button class="op" data-pick="${i}" aria-pressed="false">${f(o)}</button>`).join('')}</div>`;
   const word=`<div class="big" lang="bn">${esc(x.b)}</div>${rom(x)}`;
-  if(x.k=='new')h=bub(`<div class="row" style="margin:0">${sayBtn(x.b)}<div><div class="big" lang="bn">${esc(x.b)}</div><span class="rom">${esc(x.r)}</span></div></div>`)+`<p class="big">${esc(cap(x.e))}</p>`+(x.b.includes(' ')?`<div><p>Word by word</p>${chips(x.b.split(' ').map(t=>[t,R[t],G[t]]))}</div>`:'');
+  if(x.k=='new')h=bub(`<div class="row" style="margin:0">${sayBtn(x.b)}<div><div class="big" lang="bn">${esc(x.b)}</div><span class="rom">${esc(x.r)}</span></div></div>`)+(x.b.includes(' ')?`<div><p>Word by word</p>${chips(x.b.split(' ').map(t=>[t,R[t],G[t]]))}</div><div class="whole"><p>In natural English</p><p class="big">${esc(full(x.e))}</p></div>`:`<p class="big">${esc(cap(x.e))}</p>`);
   if(x.k=='note')h=bub('<div class="big">Letters hang from a line</div>')+`<p class="hint">Read from left to right. Every consonant has a soft “o” built in, so ম on its own is said “mo”.</p><p class="hint">To change that vowel, a small sign is added to the consonant:</p>${chips([['ম','mo'],['◌া','a'],['মা','ma']],['+','='])}`;
   if(x.k=='glyph')h=bub(`<div class="row" style="margin:0">${sayBtn(aloud(x.b))}<div class="glyph" lang="bn">${esc(x.b)}</div><div class="big">${esc(x.r)}</div></div>`)+`<p class="hint">${esc(x.h)}</p>`;
   if(x.k=='blend')h=bub(`<div class="row" style="margin:0">${sayBtn(x.b)}<div><div class="big" lang="bn">${esc(x.b)}</div><span class="rom">${esc(x.r)}</span></div></div>`)+chips(parts(x.b).map(g=>[g.b,g.r]),['+'])+`<p class="big">${esc(cap(x.e))}</p>`;
@@ -282,26 +360,41 @@ function drawPlay(){
   if(x.k=='speak')h=bub(`<div class="big">${esc(x.e)}</div>`)+opts(o=>bn(o.b,o));
   if(x.k=='hear')h=bub(sayBtn(x.b,'xl')+`<div id="heard"></div><button id="cant">Can't listen now</button>`)+opts(o=>esc(o.e));
   if(x.k=='build')h=bub(x.to=='e'?`<div class="row" style="margin:0">${sayBtn(x.b)}<div>${word}</div></div>`:`<div class="big">${esc(cap(x.e))}</div>`)+'<div class="tray" aria-label="Your answer"></div><div class="bank"></div>';
+  if(x.k=='rule')h=bub(`<div class="big">${esc(x.g.t)}</div>`)+`<p class="hint">${esc(x.g.x)}</p><div>${x.g.r.map(y=>`<div class="word">${sayBtn(y.b)}<div><b lang="bn">${esc(y.b)}</b><span class="rom">${esc(y.r)}</span></div><div>${esc(y.e)}</div></div>`).join('')}</div>`;
+  if(x.k=='fill'){const gap=(s,j)=>s.split(' ').map((w,i)=>i==x.i?`<span class="gap">${checked?esc(w):'?'}</span>`:esc(w)).join(' ');h=bub(`<div class="big" lang="bn">${gap(x.b)}</div>${S.rom?`<span class="rom">${gap(x.r)}</span>`:''}`)+`<p class="hint">${esc(cap(x.e))}</p>`+opts(o=>bn(o.b,o))}
+  if(x.k=='chat')h=[...x.before.map((y,i)=>[y,i%2]),[x.ask,0]].map(([y,me])=>me?`<div class="line me"><div class="bub"><b lang="bn">${esc(y.b)}</b>${rom(y)}<span class="en">${esc(full(y.e))}</span></div></div>`:`<div class="line">${bagh}<div class="bub"><div class="row">${sayBtn(y.b)}<div><b lang="bn">${esc(y.b)}</b>${rom(y)}<span class="en">${esc(full(y.e))}</span></div></div></div></div>`).join('')+`<div class="opts one">${x.o.map((o,i)=>`<button class="op" data-pick="${i}" aria-pressed="false">${bn(o.b,o)}</button>`).join('')}</div>`;
+  if(x.k=='type')h=bub(x.again?`<div class="row" style="margin:0">${sayBtn(x.b)}<div><div class="big" lang="bn">${esc(x.b)}</div>${esc(cap(x.e))}</div></div>`:sayBtn(x.b,'xl')+`<div id="heard"></div><button id="cant">Can't listen now</button>`)+`<input id="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type what you hear" placeholder="Type it in English letters"><p class="hint">Close spellings count, so just write what it sounds like.</p>`;
   if(x.k=='pairs'){x.l??=mix(x.a.map((_,i)=>i));x.m??=mix(x.a.map((_,i)=>i));h=`<div class="opts">${x.l.map((l,i)=>`<button class="op" data-pair="b${l}" aria-pressed="false">${bn(x.a[l].b,x.a[l])}</button><button class="op" data-pair="e${x.m[i]}" aria-pressed="false">${esc(x.a[x.m[i]].e)}</button>`).join('')}</div>`}
-  app.innerHTML=`<main id="play"><div class="ptop"><button id="x" aria-label="Leave lesson">×</button><div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${Math.round(P.i/P.q.length*100)}"><i style="width:${P.i/P.q.length*100}%"></i></div></div>
+  app.innerHTML=`<main id="play"><div class="ptop"><button id="x" aria-label="Leave lesson">×</button><div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${Math.round(P.i/P.q.length*100)}"><i style="width:${P.i/P.q.length*100}%"></i></div>${P.test!=null?`<span class="left">Mistakes ${P.wrong} of ${PASS}</span>`:''}</div>
   <section class="ex"><h2 tabindex="-1">${x.again?'Try this one again':TITLE[x.k]}</h2>${h}</section>
   <div class="foot" aria-live="polite"><div><p></p><button class="go" id="next">${CARD[x.k]?'Got it':'Check'}</button></div></div></main>`;
   if(x.k=='build')tiles();ready();$('h2',app).focus({preventScroll:true})}
-function ready(){const x=P.q[P.i];$('#next').disabled=!(checked||CARD[x.k]||(x.k=='build'?tray.length:x.k=='pairs'?false:pick!=null))}
+function ready(){const x=P.q[P.i];$('#next').disabled=!(checked||CARD[x.k]||(x.k=='build'?tray.length:x.k=='pairs'?false:x.k=='type'?$('#ans').value.trim():pick!=null))}
 function tiles(){const x=P.q[P.i],l=x.to=='b'?' lang="bn"':'',t=(i,a)=>`<button class="op" ${a}="${i}"${l}>${esc(x.tiles[i])}${x.to=='b'&&S.rom?`<span class="rom">${esc(R[x.tiles[i]])}</span>`:''}</button>`;
   $('.tray').innerHTML=tray.map(i=>t(i,'data-out')).join('');$('.bank').innerHTML=x.tiles.map((_,i)=>tray.includes(i)?'':t(i,'data-in')).join('');ready()}
 function verdict(ok,title,line){checked=true;if(P.q[P.i].k!='pairs')player.pause();fx(ok?'good':'bad');const f=$('.foot');f.classList.add(ok?'good':'bad');$('p',f).innerHTML=`<strong>${esc(title)}</strong>${line}`;$('#next').textContent='Continue';ready();$('#next').focus()}
+const plain=s=>nf(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z\u0980-\u09ff ]/g,'').replace(/ph/g,'f').replace(/chh?/g,'c').replace(/ee/g,'i').replace(/oo/g,'u').replace(/([bdgjkt])h/g,'$1').replace(/sh/g,'s').replace(/z/g,'j').replace(/w/g,'o').replace(/([a-z])\1+/g,'$1').replace(/\s+/g,' ').trim();
+const far=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(p[j]+1,n[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=n}return p[b.length]};
+const SPELL=new Set([...Object.values(R),...[...ALL,...C.slice(PART2).flatMap(c=>[...c.g.r,...c.d.flat(),...c.s.flatMap(x=>x.alt)])].flatMap(x=>x.r.split(' '))].map(plain));
+function typedOk(t,x){const a=plain(t),b=plain(x.r);if(a==b||a==plain(x.b))return true;const A=a.split(' '),B=b.split(' ');
+  if(A.length!=B.length)return a.replace(/ /g,'')==b.replace(/ /g,'');
+  return A.every((w,i)=>w==B[i]||!SPELL.has(w)&&far(w,B[i])<=(B[i].length>3?1:0))}
 function check(){const x=P.q[P.i];let ok;
-  if(x.k=='build'){const he=s=>x.b.startsWith('ও ')?s.replace(/^she /,'he '):s;ok=he(tray.map(i=>x.tiles[i]).join(' '))===he(x[x.to]);$$('.tray .op,.bank .op').forEach(b=>b.disabled=true)}
-  else{ok=x.o[pick].b===x.b;$$('[data-pick]').forEach((b,i)=>{b.disabled=true;if(x.o[i].b===x.b)b.classList.add('good');else if(i===pick)b.classList.add('bad')})}
+  if(x.k=='build'){const he=s=>/^(ও|সে) /.test(x.b)?s.replace(/^she /,'he '):s;ok=he(tray.map(i=>x.tiles[i]).join(' '))===he(x[x.to]);$$('.tray .op,.bank .op').forEach(b=>b.disabled=true)}
+  else if(x.k=='type'){const f=$('#ans');ok=typedOk(f.value,x);f.readOnly=true;f.blur()}
+  else{ok=x.o[pick].b===(x.ans||x.b);$$('[data-pick]').forEach((b,i)=>{b.disabled=true;if(x.o[i].b===(x.ans||x.b))b.classList.add('good');else if(i===pick)b.classList.add('bad')})}
   if(ok){if(!x.again)P.first++;if(S.miss[x.b]&&!x.again&&--S.miss[x.b]<1)delete S.miss[x.b]}
-  else{P.wrong++;if(FIND[x.b])S.miss[x.b]=Math.min(5,(S.miss[x.b]||0)+1);P.q.push({...x,again:true})}
+  else{P.wrong++;P.bad.push(x.b);if(FIND[x.b]&&P.test==null)S.miss[x.b]=Math.min(5,(S.miss[x.b]||0)+1);if(P.test==null)P.q.push({...x,again:true})}
   save();
   const ans=x.k=='letter'||x.k=='find'?`<span lang="bn">${esc(x.b)}</span> sounds like “${esc(x.e)}”`:`<span lang="bn">${esc(x.b)}</span> (${esc(x.r)}): ${esc(x.e)}`;
   verdict(ok,ok?['Darun! (Great!)','Shabash! (Well done!)','Thik achhe! (Correct!)'][P.i%3]:'Not quite',ans)}
-function next(){if($('#next').disabled)return;if(checked||CARD[P.q[P.i].k]){P.i++;reset();if(P.i>=P.q.length)finish();draw();scrollTo(0,0)}else check()}
-function finish(){fx('end');P.xp=P.id=='letters'||P.id=='review'?10:15;if(!P.wrong)P.xp+=5;S.days[day()]=(S.days[day()]||0)+P.xp;if(P.id.includes('-'))S.done[P.id]=(S.done[P.id]||0)+1;save()}
-function drawEnd(){app.innerHTML=`<main id="play"><section class="ex end">${bagh}<h1 tabindex="-1">${P.wrong?'Lesson complete':'Not one mistake!'}</h1><p>${P.id[0]=='L'?`Letters step ${+P.id.slice(2)+1} is stamped.`:P.id.includes('-')?`Your ${esc(C[P.id[0]].p)} ticket is stamped.`:'Good practice. That makes the next lesson easier.'}</p>
+function next(){if($('#next').disabled)return;if(checked||CARD[P.q[P.i].k]){P.i++;if(P.test!=null&&P.wrong>PASS)P.i=P.q.length;reset();if(P.i>=P.q.length)finish();draw();scrollTo(0,0);cue()}else check()}
+// Listening questions and conversations speak first, as part of the tap that opened them
+function cue(){const x=P?.q[P.i];if(x&&S.tapsay!==false){if(x.k=='hear'||x.k=='type')say(x.b);if(x.k=='chat')say(x.ask.b)}}
+function finish(){if(P.test!=null){P.xp=0;if(P.wrong>PASS)return;for(let k=0;k<P.test;k++)S.skip[k]=1;P.xp=10}
+  fx('end');for(const b of new Set(P.q.map(x=>x.b)))if(FIND[b]){if(P.bad.includes(b))plan(b,0);else if(P.id=='due')plan(b,Math.min(5,(S.lv[b]||0)+1));else if(S.due[b]==null)plan(b,0)}for(const x of P.q)if(x.k=='pairs')for(const y of x.a)if(FIND[y.b]&&S.due[y.b]==null)plan(y.b,0);if(P.test==null)P.xp=['letters','review','due'].includes(P.id)?10:15;if(!P.wrong&&P.test==null)P.xp+=5;S.days[day()]=(S.days[day()]||0)+P.xp;if(P.id.includes('-'))S.done[P.id]=(S.done[P.id]||0)+1;save()}
+function drawEnd(){if(P.test!=null){const ok=P.wrong<=PASS,u=P.test;app.innerHTML=`<main id="play"><section class="ex end">${bagh}<h1 tabindex="-1">${ok?`Stop ${u+1} is open`:'Not quite yet'}</h1><p>${ok?`You can start “${esc(C[u].t)}” now. The earlier lessons are open too, if you want them.`:`The test allows ${PASS} mistakes. Carry on with the lessons, or try again whenever you like.`}</p><button class="go" ${ok?`data-go="${LES[u][0].id}"`:`data-test="${u}"`}>${ok?`Start stop ${u+1}`:'Try again'}</button><button id="home">Back to the journey</button></section></main>`;$('h1').focus({preventScroll:true});return}
+ app.innerHTML=`<main id="play"><section class="ex end">${bagh}<h1 tabindex="-1">${P.wrong?'Lesson complete':'Not one mistake!'}</h1><p>${P.id[0]=='L'?`Letters step ${+P.id.slice(2)+1} is stamped.`:P.id.includes('-')?`Your ${esc(C[BY[P.id].u].p)} ticket is stamped.`:'Good practice. That makes the next lesson easier.'}</p>
  <dl><div><dt>Points</dt><dd>+${P.xp}</dd></div><div><dt>Mistakes</dt><dd>${P.wrong}</dd></div><div><dt>Day streak</dt><dd>${streak()}</dd></div></dl><button class="go" id="home">${P.id[0]=='L'||P.id=='letters'?'Back to letters':'Back to the journey'}</button></section></main>`;$('h1').focus({preventScroll:true})}
 
 // ---- Main screens
@@ -322,12 +415,13 @@ const scene=`<svg viewBox="0 0 600 420" role="img" aria-label="A smiling tiger i
 <path clip-path="url(#bank)" d="M0 378q40-14 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0v50H0z" fill="#056a78"/><path d="M40 402h70M250 408h90M470 400h64" stroke="#6fc9cd" stroke-width="5" stroke-linecap="round"/></svg>`;
 function shell(body){const st=streak();app.innerHTML=`<header><div class="in"><span class="logo">Bagh Bangla</span><div class="stats"><span><b>${st}</b> day streak</span><span><b>${total()}</b> points</span></div>
  <nav aria-label="Main">${[['trip','Journey'],['abc','Letters'],['words','Words']].map(([v,t])=>`<button data-view="${v}"${v==view?' aria-current="page"':''}>${t}</button>`).join('')}</nav></div></header><main>${body}</main>`}
-function drawTrip(){const nx=ids.find(i=>!S.done[i]),l=BY[nx||'0-0'],u=l.u,nl=nextL(),t=S.days[day()]||0;
- shell(`<section class="hero"><div class="in"><div class="txt"><h1>${nx?(nx=='0-0'?'Learn Bangla, one stop at a time':`Next stop: ${esc(C[u].p)}`):'You reached the sea!'}</h1>
- <p>${nx?`${esc(C[u].t)}. ${l.t}, about ${Math.round(lesson(l.id).length/5)*5} short steps.${l.slow?' No Bangla needed.':''}`:'Every ticket is stamped. Repeat any lesson to keep it fresh.'}</p><button class="go" data-go="${nx||'0-0'}">${nx=='0-0'?'Start first lesson':nx?'Continue':'Go round again'}</button>${nl<0?'':`<button class="alt" data-go="L-${nl}">Letters, step ${nl+1} of ${STEPS.length}</button>`}
+function drawTrip(){const nx=ids.find(i=>!S.done[i]&&!S.skip[BY[i].u]),l=BY[nx||'0-0'],u=l.u,nl=nextL(),t=S.days[day()]||0,due=dueNow().length;
+ shell(`<section class="hero"><div class="in"><div class="txt"><h1>${nx?(nx=='0-0'?'Learn Bangla, one stop at a time':`Next: ${esc(C[u].t.toLowerCase())}`):'You reached the sea!'}</h1>
+ <p>${nx?`Stop ${u+1}: ${esc(C[u].p)}, ${PLACE[u]}. ${l.t}, about ${Math.round(lesson(l.id).length/5)*5} short steps.${l.slow?' No Bangla needed.':''}`:'You have finished the journey. Repeat any lesson to keep it fresh.'}</p><button class="go" data-go="${nx||'0-0'}">${nx=='0-0'?'Start first lesson':nx?'Continue':'Go round again'}</button>${nl<0?'':`<button class="alt" data-go="L-${nl}">Letters, step ${nl+1} of ${STEPS.length}</button>`}
  <div class="goal">Today: ${t} of ${GOAL} points<div class="bar"><i style="width:${Math.min(100,t/GOAL*100)}%"></i></div></div></div>${scene}</div></section>
- <div>${C.map((c,u)=>`<section class="stop"><div class="in"><div class="top"><div><h2>${esc(c.p)}</h2><p>${esc(c.t)}</p></div></div><div class="tix">${LES[u].map(l=>`<button class="tik${l.id==nx?' next':''}" data-go="${l.id}">${l.t}<small>${esc(cap(l.n==2?l.x[0].e:l.x.slice(0,3).map(w=>w.e).join(', ')))}</small>${S.done[l.id]?'<span class="stamp">Stamped</span>':''}</button>`).join('')}</div><p class="tip">${esc(c.n)}</p></div></section>`).join('')}</div>
- <footer><div class="in">Lessons are open in any order. Missed questions come back before the lesson ends.<br>The voice is computer-generated with Piper, from a model trained on Bangla recordings by Google (OpenSLR 37, CC BY-SA 4.0) and Carnegie Mellon University.<br>${cloud?'Your progress saves to your Claude account.':kept?'Your progress saves in this browser only.':'This browser is not keeping your progress. Copy your code before you leave.'} <button class="alt" id="bkopen" style="margin:0">Back up or restore progress</button></div></footer>`)}
+ ${due?`<section class="due"><div class="in"><div><h2>${due} ${due==1?'item':'items'} ready to review</h2><p>A quick review now helps you remember for longer.</p></div><button class="go" id="due">Review ${Math.min(12,due)} now</button></div></section>`:''}
+ <div>${C.map((c,u)=>`<section class="stop"><div class="in">${u==0?'<p class="part">Part 1: First words</p>':u==PART2?'<p class="part">Part 2: Make your own sentences</p><p class="tip" style="margin:0 0 18px">New, and not yet checked by a fluent speaker. Some words or sounds may be wrong.</p>':''}<div class="top"><div><h2>${esc(c.t)}</h2><p>Stop ${u+1}: ${esc(c.p)}, ${PLACE[u]}</p></div>${stopOpen(u)?'':`<button class="skip" data-test="${u}">Know this already? Take the skip test</button>`}</div><div class="tix">${LES[u].map(l=>`<button class="tik${l.id==nx?' next':isOpen(l.id)?'':' lock'}" data-go="${l.id}">${isOpen(l.id)?'':'<svg class="pad" viewBox="0 0 24 24" role="img" aria-label="Locked"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="4" y="11" width="16" height="10" rx="2.5" fill="currentColor"/></svg>'}${l.t}<small>${esc(cap(l.sub?l.sub:l.n==2?l.x[0].e:l.x.slice(0,3).map(w=>w.e).join(', ')))}</small>${S.done[l.id]?'<span class="stamp">Stamped</span>':''}</button>`).join('')}</div><p class="tip">${esc(c.n)}</p></div></section>`).join('')}</div>
+ <footer><div class="in">Finish a lesson to open the next one. Missed questions come back before the lesson ends.<br>The voice is computer-generated with Piper, from a model trained on Bangla recordings by Google (OpenSLR 37, CC BY-SA 4.0) and Carnegie Mellon University.<br>${cloud?'Your progress saves to your Claude account.':kept?'Your progress saves in this browser only.':'This browser is not keeping your progress. Copy your code before you leave.'} <button class="alt" id="bkopen" style="margin:0">Back up or restore progress</button></div></footer>`)}
 function drawAbc(){const g=a=>`<div class="abc">${a.map(x=>`<button data-say="${esc(x.b)}" aria-label="${esc(x.b)}, sounds like ${esc(x.r)}"><b lang="bn">${esc(x.b)}</b><span>${esc(x.r)}</span></button>`).join('')}</div>`;
  const nl=nextL();shell(`<div class="in page"><h1>Bangla letters</h1><p>Start at step 1. Each step teaches three to five letters, then has you read real words made only from letters you know.</p>
  <div class="tix steps">${STEPS.map((t,i)=>`<button class="tik${i==nl?' next':''}" data-go="L-${i}">Step ${i+1}<small lang="bn">${t.g.map(g=>esc(g.b)).join('  ')}</small>${S.done['L-'+i]?'<span class="stamp">Stamped</span>':''}</button>`).join('')}</div>
@@ -336,7 +430,7 @@ function drawAbc(){const g=a=>`<div class="abc">${a.map(x=>`<button data-say="${
 function drawWords(){const m=Object.keys(S.miss).filter(b=>FIND[b]).length;
  shell(`<div class="in page"><h1>Words and phrases</h1><p>${m?`You have ${m} tricky ${m==1?'item':'items'} from past lessons.`:'Anything you miss in a lesson is collected here to practise.'}</p>
  <div class="row"><input type="search" id="find" placeholder="Search English or Bangla" aria-label="Search words">${m?'<button class="go" id="rev">Practise tricky words</button>':''}</div>
- <label><input type="checkbox" id="rom"${S.rom?' checked':''}> Show English spelling of Bangla in lessons</label><label><input type="checkbox" id="tapsay"${S.tapsay!==false?' checked':''}> Say Bangla choices aloud when tapped</label><label><input type="checkbox" id="sfx"${S.sfx!==false?' checked':''}> Button sounds</label><div id="list"></div></div>`);list('')}
+ <label><input type="checkbox" id="rom"${S.rom?' checked':''}> Show English spelling of Bangla</label><label><input type="checkbox" id="tapsay"${S.tapsay!==false?' checked':''}> Say Bangla choices aloud when tapped</label><label><input type="checkbox" id="sfx"${S.sfx!==false?' checked':''}> Button sounds</label><label><input type="checkbox" id="openall"${S.openall?' checked':''}> Unlock all lessons</label><div id="list"></div></div>`);app.classList.toggle('norom',!S.rom);list('')}
 function list(q){q=q.trim().toLowerCase();const a=ALL.filter(x=>(x.b+' '+x.r+' '+x.e).toLowerCase().includes(q));$('#list').innerHTML=a.map(x=>`<div class="word">${sayBtn(x.b)}<div><b lang="bn">${esc(x.b)}</b><span class="rom">${esc(x.r)}</span></div><div>${esc(cap(x.e))}</div></div>`).join('')||'<p>No matches. Try a shorter word.</p>'}
 function draw(){P?drawPlay():view=='abc'?drawAbc():view=='words'?drawWords():drawTrip()}
 
@@ -345,9 +439,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.say)return void say(d.say);
  const bn=S.tapsay!==false&&choiceText(d);if(bn)say(bn);else if(b.id!='next'||checked||CARD[P?.q[P.i]?.k])fx('tap');
  if(d.view){view=d.view;draw();scrollTo(0,0)}
+ else if(d.test)skipTest(+d.test);
+ else if(d.go&&BY[d.go]&&!isOpen(d.go)){const l=BY[d.go];msg(stopOpen(l.u)?`Finish “${BY[ids[ids.indexOf(d.go)-1]].t}” first to open this.`:'Finish the stop before this one, or take its skip test.')}
  else if(d.go)start(d.go);
  else if(d.abc)letters(d.abc=='v'?VOW:CON);
  else if(b.id=='rev')review();
+ else if(b.id=='due')reviewDue();
  else if(b.id=='next')next();
  else if(b.id=='home'){view=P.id[0]=='L'||P.id=='letters'?'abc':'trip';P=null;draw();scrollTo(0,0)}
  else if(b.id=='bkopen'){$('#code').value=toCode();$('#incode').value='';$('#bkmsg').textContent='';$('#bk').showModal()}
@@ -357,7 +454,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(b.id=='x')$('#quit').showModal();
  else if(b.id=='stay')$('#quit').close();
  else if(b.id=='leave'){$('#quit').close();P=null;draw()}
- else if(b.id=='cant'){$('#heard').innerHTML=`<div class="big" lang="bn">${esc(P.q[P.i].b)}</div><span class="rom">${esc(P.q[P.i].r)}</span>`;b.hidden=true}
+ else if(b.id=='cant'){$('#heard').innerHTML=`<div class="big" lang="bn">${esc(P.q[P.i].b)}</div>${P.q[P.i].k=='type'?esc(cap(P.q[P.i].e)):`<span class="rom">${esc(P.q[P.i].r)}</span>`}`;b.hidden=true}
  else if(d.pick&&!checked){pick=+d.pick;$$('[data-pick]').forEach((o,i)=>o.setAttribute('aria-pressed',i===pick));ready()}
  else if(d.in&&!checked){tray.push(+d.in);tiles()}
  else if(d.out&&!checked){tray=tray.filter(i=>i!=d.out);tiles()}
@@ -365,12 +462,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   if(!sel||sel[0]==d.pair[0]){$$('[data-pair]').forEach(o=>{o.setAttribute('aria-pressed',o==b);o.classList.remove('bad')});sel=d.pair}
   else{const o=$(`[data-pair="${sel}"]`),ok=sel.slice(1)==d.pair.slice(1);sel=null;for(const y of[o,b]){y.setAttribute('aria-pressed',false);y.classList.add(ok?'good':'bad');if(ok){y.disabled=true;y.classList.add('gone')}}
    if(ok&&++solved==P.q[P.i].a.length)verdict(true,'All matched','');else fx(ok?'match':'bad')}}});
+// Every switch shows or plays its effect straight away
+function flip(k,on){S[k]=on;S.set=Date.now();save();app.classList.toggle('norom',!S.rom);
+  if(k=='sfx'&&on)fx('good');if(k=='tapsay'&&on)say('হ্যালো');
+  msg({rom:['English spelling is hidden, here and in lessons.','English spelling is showing, here and in lessons.'],tapsay:['Bangla choices will stay silent when you tap them.','Bangla choices will be spoken when you tap them.'],sfx:['Button sounds are off.','Button sounds are on.'],openall:['Lessons open in order again.','Every lesson is open. Go to Journey to pick one.']}[k][+on])}
 document.addEventListener('touchstart',()=>{},{passive:true}); // lets iPhones show the pressed look
-document.addEventListener('input',e=>{if(e.target.id=='find')list(e.target.value);if(['rom','tapsay','sfx'].includes(e.target.id)){S[e.target.id]=e.target.checked;save()}});
+document.addEventListener('input',e=>{if(e.target.id=='find')list(e.target.value);if(e.target.id=='ans')ready();if(SWITCHES.includes(e.target.id))flip(e.target.id,e.target.checked)});
 document.addEventListener('keydown',e=>{if(!P||P.i>=P.q.length||$('#quit').open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(/^[1-4]$/.test(e.key))$(`[data-pick="${e.key-1}"]`)?.click();
  if(e.key=='Enter'&&!e.target.closest('button:not([data-pick]):not(:disabled)')){e.preventDefault();$('#next')?.click()}});
-const boot=d=>{if(d?.P){P=d.P;view=d.view||'trip'}draw()};
+const boot=d=>{if(d?.P){P=d.P;if(!Array.isArray(P.bad))P.bad=[];view=d.view||'trip'}draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({P,view}));hot?.ready?hot.ready(boot):boot(hot?.data);
 connect();window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{});
 }
