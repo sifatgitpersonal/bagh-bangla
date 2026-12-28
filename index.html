@@ -83,14 +83,16 @@ label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500}in
 .line .rom,.line .en{display:block}.line .en{font-weight:600;margin-top:2px}
 .tik.lock{background:transparent;box-shadow:none;border:2px dashed var(--line);color:var(--soft)}.tik.lock::before{border-color:transparent}.pad{position:absolute;right:14px;top:14px;width:22px}.skip{border:2px solid currentColor;border-radius:12px;padding:6px 14px;font-size:16px}.skip:active{opacity:.6}.left{font-weight:600;white-space:nowrap}
 .norom #list .rom{display:none}
-.bub .en{display:block;font-size:18px;margin-top:2px}.talk{margin:0}.ex:has(.talk){gap:14px}.talk button,#notalk{border:2px solid currentColor;border-radius:14px;min-height:52px;padding:8px 18px;font-weight:700}.talk button[hidden]{display:none}#mic{background:var(--sea);border-color:var(--sea);color:#fff}#mic.on{background:var(--pink);border-color:var(--pink)}#mic:disabled{opacity:.6}#notalk{border:0;padding:0;min-height:44px;text-decoration:underline;text-align:left;justify-self:start;align-self:flex-start}.small{font-size:15px}
+.bub .en{display:block;font-size:18px;margin-top:2px}.line.me .row{justify-content:flex-start}.playall{display:flex;align-items:center;gap:16px}.playall p{margin:0}.tik.tale:not(.next):not(.lock){background:var(--okbg)}button.tw{display:inline;min-height:0;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;border-bottom:2px dotted currentColor;border-radius:0}#tip{position:fixed;z-index:9;max-width:260px;background:#10272b;color:#fff;padding:8px 14px;border-radius:12px;font-size:17px;line-height:1.35;pointer-events:none}#tip b{font-size:20px}#tip span{opacity:.8}
+.why{display:block;margin-top:4px}.frz{font-size:16px;margin:10px 0 0;font-weight:500}.goal .alt{margin:4px 0 0}.tik:disabled{opacity:.6}.can p,.can details{margin:0;padding:12px 0;border-bottom:2px solid var(--line);max-width:none}.can p{color:var(--soft)}.can small{display:block}.can summary{-webkit-tap-highlight-color:transparent;font-weight:700;cursor:pointer;min-height:32px}.can .yes summary::after{content:' \2713';color:var(--ok)}
+.talk{margin:0}.ex:has(.talk){gap:14px}.talk button,#notalk{border:2px solid currentColor;border-radius:14px;min-height:52px;padding:8px 18px;font-weight:700}.talk button[hidden]{display:none}#mic{background:var(--sea);border-color:var(--sea);color:#fff}#mic.on{background:var(--pink);border-color:var(--pink)}#mic:disabled{opacity:.6}#notalk{border:0;padding:0;min-height:44px;text-decoration:underline;text-align:left;justify-self:start;align-self:flex-start}.small{font-size:15px}
 .part{font:800 22px "Baloo Da 2",sans-serif;margin-bottom:10px}.due{background:var(--sea);color:#fff;padding-block:22px}.due .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}.due h2{font-size:26px}
 .hint{max-width:58ch;font-size:19px}.glyph{font-size:76px;line-height:1.3}.alt{margin-left:8px;text-decoration:underline;text-underline-offset:4px}.steps{margin-bottom:34px}.steps .tik{background:var(--pick)}.steps .tik.next{background:var(--pink)}
 .end{text-align:center;align-items:center;justify-content:center}.end svg{width:210px}.end dl{display:flex;gap:34px;margin:0}.end dd{margin:0;font:800 38px/1 "Baloo Da 2",sans-serif}
 dialog textarea{width:100%;font:16px/1.4 ui-monospace,monospace;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px;resize:vertical;margin-bottom:10px;overflow-wrap:anywhere}dialog{max-height:92vh;overflow:auto;border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:26px;max-width:min(400px,90vw)}dialog::backdrop{background:#0009}dialog p{margin:8px 0 18px}
 #msg{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 18px;width:max-content;max-width:90vw;z-index:5}
 footer{background:var(--sea);color:#fff;padding-block:22px}
-@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.hero svg{max-width:400px;margin:auto}.tix{grid-template-columns:minmax(0,1fr);gap:10px}.tik{min-height:78px}.ask>svg{width:82px}.big{font-size:27px}nav button{padding:4px 10px}}
+@media(max-width:380px){header nav button{padding:4px 7px!important;font-size:16px}}@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.hero svg{max-width:400px;margin:auto}.tix{grid-template-columns:minmax(0,1fr);gap:10px}.tik{min-height:78px}.ask>svg{width:82px}.big{font-size:27px}nav button{padding:4px 10px}}
 @media(prefers-reduced-motion:no-preference){.op.good{animation:pop .3s}.op.bad{animation:shake .3s}@keyframes pop{45%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.boat{animation:bob 4s ease-in-out infinite;transform-origin:300px 330px}@keyframes bob{50%{transform:translateY(5px) rotate(1deg)}}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -105,6 +107,7 @@ footer{background:var(--sea);color:#fff;padding-block:22px}
 <path d="M58 131h2M66 141h2M140 131h2M132 141h2" stroke="#8b5b3b" stroke-width="5" stroke-linecap="round"/>
 </symbol></defs></svg>
 <div id="app"></div><div id="msg" role="status" hidden></div>
+<div id="tip" role="status" hidden></div>
 <dialog id="quit"><h2>Leave this lesson?</h2><p>You'll lose your place in it. Finished lessons stay stamped.</p><div class="row" style="margin:0"><button class="go" id="stay">Keep going</button><button id="leave">Leave</button></div></dialog>
 <dialog id="bk"><h2>Your progress code</h2><p>Copy this code somewhere safe, such as a note to yourself. Paste it here on any phone or browser to get your progress back.</p><textarea id="code" rows="4" readonly aria-label="Your progress code"></textarea><div class="row"><button class="go" id="copy">Copy code</button></div><p style="margin-bottom:6px">Have a code already?</p><textarea id="incode" rows="2" aria-label="Paste a progress code" placeholder="Paste it here"></textarea><div class="row" style="margin:0"><button class="go" id="restore">Restore</button><button id="bkx">Close</button></div><p id="bkmsg" role="status" style="margin:10px 0 0"></p></dialog>
 <script>
@@ -179,7 +182,72 @@ const LES=C.map((c,u)=>{if(u>=PART2)return[['First words',c.w.slice(0,4),c.w.sli
   const w=c.w,h=Math.ceil(w.length/2),a=Math.ceil(h/2),b=h+Math.ceil((w.length-h)/2);
   return(u<SLOW?[['','First words',0,a],['b','Next words',a,h],['','More words',h,b],['b','Last words',b,w.length],['','Two sentences',0,2],['b','Two more sentences',2,4]]
    :[['','First words',0,h],['','More words',h,w.length],['','Put it together',0,4]]).map(([x,t,from,to],i)=>{const n=u<SLOW?i>>1:i;return{id:u+'-'+n+x,u,n,t,from,to,slow:u<SLOW,x:n==2?c.s.slice(from,to):w.slice(from,to)}})});
-const BY=Object.fromEntries(LES.flat().map(l=>[l.id,l]));
+// ---- Stories: one per stop, using words already taught. k: listen (two voices, words hidden) or read.
+// l: lines, marked A or B for who speaks. q: question~right answer~wrong~wrong.
+const TALES=[
+{k:'listen',t:'Two people meet',l:`A~হ্যালো, তুমি কেমন আছো?~hyalo, tumi kemon achho?~Hello, how are you?
+B~আমি ভালো আছি, ধন্যবাদ~ami bhalo achhi, dhonnobad~I am well, thank you.
+A~তোমার নাম কী?~tomar nam ki?~What is your name?
+B~আমার নাম রিনা~amar nam Rina~My name is Rina.`,
+ q:`How is the second person?~She is well~She is hungry~She does not say|What does the first person ask next?~Her name~Her age~Where she lives|What is the second person called?~Rina~Mina~Dhaka`},
+{k:'read',t:'Rina’s family',l:`A~আমার নাম রিনা~amar nam Rina~My name is Rina.
+A~আমার মা ভালো আছেন~amar ma bhalo achhen~My mother is well.
+A~আমার একটা ভাই আছে~amar ekta bhai achhe~I have a brother.
+A~আমার ভাই ভালো ছেলে~amar bhai bhalo chhele~My brother is a good boy.`,
+ q:`How is Rina’s mother?~She is well~She is at home~Rina does not say|Who else is in Rina’s family?~A brother~A sister~Two brothers|What does Rina say about him?~He is a good boy~He is her friend~He is at home`},
+{k:'listen',t:'What would you like?',l:`A~তুমি কি মাছ খাও?~tumi ki machh khao?~Do you eat fish?
+B~হ্যাঁ, আমি মাছ খাই~hyã, ami machh khai~Yes, I eat fish.
+A~তুমি কি চা খাও?~tumi ki cha khao?~Do you drink tea?
+B~না, আমি পানি চাই~na, ami pani chai~No, I want water.`,
+ q:`What does the first person ask about first?~Fish~Rice~Eggs|Does the second person eat fish?~Yes~No~Only with rice|What does the second person want to drink?~Water~Tea~Nothing`},
+{k:'read',t:'At the market',n:'New word: টাকা (taka) is the money used in Bangladesh.',l:`A~আমি তিনটা রুটি চাই~ami tinta ruti chai~I want three flatbreads.
+A~এটার দাম কত?~etar dam koto?~How much is this?
+B~দশ টাকা~dosh taka~Ten taka.
+A~দাম একটু কমান~dam ektu koman~Please lower the price a little.
+B~আট টাকা~at taka~Eight taka.`,
+ q:`What is the customer buying?~Three flatbreads~Three eggs~Two flatbreads|What is the first price?~Ten taka~Eight taka~Three taka|What is the price in the end?~Eight taka~Ten taka~Five taka`},
+{k:'listen',t:'Where is the bus?',l:`A~বাস কোথায়?~bas kothay?~Where is the bus?
+B~সোজা যান~shoja jan~Go straight.
+B~ডানে যান~dane jan~Go right.
+A~ধন্যবাদ, আমি ঢাকা যাব~dhonnobad, ami Dhaka jabo~Thank you, I will go to Dhaka.`,
+ q:`What is the first person looking for?~The bus~The train~A rickshaw|Which way first?~Straight~Right~Left|Where is the traveller going?~Dhaka~Sylhet~Home`},
+{k:'read',t:'A day by the sea',l:`A~আজ সকাল খুব সুন্দর~aj shokal khub shundor~This morning is very beautiful.
+A~সমুদ্র খুব বড়~shomudro khub boro~The sea is very big.
+A~আজ খুব গরম~aj khub gorom~Today is very hot.
+A~কাল বৃষ্টি হবে~kal brishti hobe~It will rain tomorrow.`,
+ q:`What is the weather like today?~Very hot~Rainy~Cold|What does the writer say about the sea?~It is very big~It is far away~It is hot|What will happen tomorrow?~It will rain~It will be hot~They will go home`},
+{k:'listen',t:'Mangoes every day',l:`A~তুমি প্রতিদিন কী খাও?~tumi protidin ki khao?~What do you eat every day?
+B~আমি প্রতিদিন আম খাই~ami protidin am khai~I eat mangoes every day.
+A~তোমার ভাই কি আম খায়?~tomar bhai ki am khay?~Does your brother eat mangoes?
+B~না, সে দুধ খায়~na, shey dudh khay~No, he drinks milk.`,
+ q:`What does the second person have every day?~Mangoes~Milk~Rice|Who else do they talk about?~Her brother~Her mother~Her friend|What does he have?~Milk~Mangoes~Tea`},
+{k:'read',t:'What Rina eats',l:`A~রিনা মাংস খায় না~Rina mangsho khay na~Rina doesn’t eat meat.
+A~সে মাছ আর ভাত খায়~shey machh ar bhat khay~She eats fish and rice.
+A~সে ঝাল খায় না~shey jhal khay na~She doesn’t eat spicy food.
+A~সে প্রতিদিন দই খায়~shey protidin doi khay~She eats yoghurt every day.`,
+ q:`What does Rina not eat?~Meat~Fish~Rice|Would you give her spicy food?~No, she doesn’t eat it~Yes, every day~Yes, with fish|What does she eat every day?~Yoghurt~Meat~Eggs`},
+{k:'listen',t:'Whose phone is this?',l:`A~এটা কার ফোন?~eta kar phon?~Whose phone is this?
+B~এটা আমার বোনের ফোন~eta amar boner phon~This is my sister’s phone.
+A~তোমার বোনের নাম কী?~tomar boner nam ki?~What is your sister’s name?
+B~তার নাম রিনা~tar nam Rina~Her name is Rina.`,
+ q:`What did they find?~A phone~A book~A shop|Whose is it?~Her sister’s~Her brother’s~Her father’s|Who is Rina?~The owner of the phone~The person asking~A friend from school`},
+{k:'read',t:'A busy family',l:`A~মা এখন রান্না করছেন~ma ekhon ranna korchhen~Mother is cooking now.
+A~বাবা অফিসে কাজ করছেন~baba ophishe kaj korchhen~Father is working at the office.
+A~আমার ভাই বাজারে যাচ্ছে~amar bhai bajare jachchhe~My brother is going to the market.
+A~আমি এখন বাড়িতে আছি~ami ekhon barite achhi~I am at home now.`,
+ q:`What is Mother doing?~Cooking~Working~Singing|Where is Father?~At the office~At the market~At home|Who is going to the market?~The brother~The father~The writer`},
+{k:'listen',t:'What did you do yesterday?',l:`A~তুমি গতকাল কোথায় গেলে?~tumi gotokal kothay gele?~Where did you go yesterday?
+B~আমি বাজারে গেলাম~ami bajare gelam~I went to the market.
+A~তুমি কী কিনলে?~tumi ki kinle?~What did you buy?
+B~আমি কাপড় কিনলাম~ami kapor kinlam~I bought clothes.`,
+ q:`When did this happen?~Yesterday~Today~Tomorrow|Where did the second person go?~To the market~To the hills~To the office|What did she buy?~Clothes~A boat~Mangoes`},
+{k:'read',t:'Plans for tomorrow',l:`A~আমি আগামীকাল ঢাকা যাব~ami agamikal Dhaka jabo~I will go to Dhaka tomorrow.
+A~আমার ভাই যাবে না কারণ তার সময় নেই~amar bhai jabe na karon tar shomoy nei~My brother won’t go because he doesn’t have time.
+A~রিনা বিকালে আসবে~Rina bikale ashbe~Rina will come in the afternoon.
+A~আমরা সূর্য দেখব~amra shurjo dekhbo~We will see the sun.`,
+ q:`Where is the writer going?~Dhaka~The sea~The market|Why isn’t the brother going?~He has no time~It is too hot~He is at work|When will Rina come?~In the afternoon~In the morning~At night`}
+].map(s=>({...s,l:s.l.split('\n').map(x=>{const[v,b,r,e]=x.split('~');return{v,b,r,e}}),q:s.q.split('|').map(x=>{const[q,...a]=x.split('~');return{q,a}})}));
+const BY=Object.fromEntries([...LES.flat(),...TALES.map((s,u)=>({id:u+'-s',u,n:9,t:s.t,x:[],sub:s.k=='listen'?'Listen to a conversation':'Read a short story',tale:s}))].map(l=>[l.id,l]));
 
 // ---- Letters course. ◌ marks a sign that attaches to a consonant. letter~sound~hint / word~romanised~meaning
 const STEPS=[
@@ -200,6 +268,17 @@ const STEPS=[
 ].map(([g,w])=>({g:g.split('|').map(x=>{const i=x.indexOf('~'),j=x.indexOf('~',i+2);const b=x.slice(0,i),r=x.slice(i+1,j)=='~'?'nasal':x.slice(i+1,j);return{b,r,e:r,h:x.slice(j+1)}}),w:W(w)}));
 const nf=t=>t.normalize('NFC'),GLY=Object.fromEntries(STEPS.flatMap(t=>t.g).map(g=>[nf(g.b),g]));
 const parts=w=>(nf(w).match(/ন্ধ|ষ্ট|.\u09bc?/gu)||[]).map(t=>GLY[t]||GLY['◌'+t]||{b:t,r:'?'});
+// Meanings and spellings for words that only appear inside sentences and stories
+for(const x of 'টাকা~taka~taka, the money|যাচ্ছে~jachchhe~is going|গেলে~gele~went|বিকালে~bikale~in the afternoon|আসব~ashbo~will come|যাবেন~jaben~will go (polite)|করে~kore~does|পড়ো~poro~read'.split('|')){const[b,r,e]=x.split('~');G[nf(b)]??=e;R[nf(b)]??=r}
+for(const x of C.flatMap(c=>c.w))if(!x.b.includes(' ')){G[x.b]??=x.e;R[x.b]??=x.r}
+// Verb forms for ami, tumi, shey, apni, so a wrong answer can be explained
+const WHO=['ami (I) and amra (we)','tumi (you, to a friend)','shey (he, she) and tara (they)','apni (you, polite) and elders'],
+ FORMS='খাই খাও খায় খান|পড়ি পড়ো পড়ে -|করি করো করে -|যাচ্ছি যাচ্ছো যাচ্ছে -|- - করছে করছেন|আছি আছো আছে আছেন|গেলাম গেলে গেল গেলেন|দেখলাম - দেখল -|কিনলাম কিনলে - -|যাব যাবে যাবে যাবেন|আসব আসবে আসবে আসবেন'.split('|').map(l=>l.split(' ').map(nf)),
+ OWNER=Object.fromEntries('বোনের বোন|ভাইয়ের ভাই|বাবার বাবা|বন্ধুর বন্ধু|শহরের শহর|স্কুলের স্কুল'.split('|').map(l=>l.split(' ').map(nf))),
+ PLACED=Object.fromEntries('বাড়িতে বাড়ি|অফিসে অফিস|হাসপাতালে হাসপাতাল'.split('|').map(l=>l.split(' ').map(nf)));
+const CAN=['Say hello, ask how someone is and give your name','Talk about your family','Order food and drink','Count to ten and bargain over a price','Ask where things are and direct a driver','Talk about the weather','Say what people eat, read and do','Say no, and say what you don’t have','Say who something belongs to','Say what is happening right now','Say what you did yesterday','Make plans and give reasons'];
+// Which line of each story answers each question
+const PROOF=['123','123','013','024','013','213','123','023','013','012','013','012'];
 const ALL=C.flatMap(u=>[...u.w,...u.s]),FIND=Object.fromEntries(ALL.map(x=>[x.b,x]));
 
 // ---- Helpers
@@ -233,7 +312,10 @@ const dueNow=()=>Object.keys(S.due).filter(b=>FIND[b]&&S.due[b]<=today()).sort((
 const seed=()=>{for(const id in S.done)for(const x of BY[id]?.x||[])if(S.due[x.b]==null){S.lv[x.b]=0;S.due[x.b]=today()}};
 seed();
 const total=()=>Object.values(S.days).reduce((a,b)=>a+b,0);
-const streak=()=>{let n=0,i=S.days[day()]?0:1;while(S.days[day(i++)])n++;return n};
+// A missed day uses up a freeze instead of ending the streak. Start with 1, earn 1 for every 5 days practised, hold 2 at most.
+// Worked out from the days practised, so it always agrees on every device.
+const FREEZES=2,streakInfo=()=>{const first=Object.keys(S.days).filter(k=>S.days[k]).sort()[0];let i=0,n=0,left=1,days=0,saved=false;if(!first)return{n,left,saved};while(day(i)>first&&i<4000)i++;
+  for(;i>=0;i--){if(S.days[day(i)]){n++;if(++days%5==0)left=Math.min(FREEZES,left+1)}else if(i){const use=n>0&&left>0;if(use)left--;else{n=0;left=1;days=0}if(i==1)saved=use}}return{n,left,saved}},streak=()=>streakInfo().n;
 const most=(a={},b={})=>{const o={...a};for(const k in b)o[k]=Math.max(o[k]||0,b[k]);return o};
 // Progress code: a copy of the record as plain text, merged (never overwritten) on restore
 const toCode=()=>'BAGH1.'+btoa(unescape(encodeURIComponent(JSON.stringify({v:2,done:S.done,days:S.days,miss:S.miss,lv:S.lv,due:S.due,skip:S.skip}))));
@@ -255,8 +337,8 @@ async function connect(){try{
 // ---- Audio: ready-made clips in audio.json first ({t: Bangla text, a: base64 MP3}), then a Bangla voice on the device, then the hosted voice
 const CLIP={},player=new Audio();
 const clips=fetch('audio.json').then(r=>r.json()).then(a=>{for(const x of a)CLIP[x.t]=x.a}).catch(()=>{});
-async function clip(text){const k=nf(text.replace(/[?,।]/g,''));if(!CLIP[k])await Promise.race([clips,new Promise(r=>setTimeout(r,4000))]);
-  const c=CLIP[k];if(!c)return false;window.speechSynthesis?.cancel();
+async function clip(text){let k=nf(text.replace(/[?,।]/g,''));if(!CLIP[k])await Promise.race([clips,new Promise(r=>setTimeout(r,4000))]);
+  if(!CLIP[k])k=k.split('|')[0];const c=CLIP[k];if(!c)return false;window.speechSynthesis?.cancel();
   const old=player.src;player.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(c),x=>x.charCodeAt(0))],{type:'audio/mpeg'}));if(old)URL.revokeObjectURL(old);
   try{await player.play()}catch(e){if(e.name!='AbortError')throw e}return true}
 let tts=null,voice=null;
@@ -266,7 +348,7 @@ const voices=()=>{voice=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^bn
 voices();window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
 const canHear=()=>!!(voice||tts||Object.keys(CLIP).length);
 async function say(text){try{
-  if(await clip(text))return true;
+  if(await clip(text))return true;text=text.split('|')[0];
   if(voice){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=.5;speechSynthesis.speak(u);return true}
   if(tts){await tts.speak(text,{rate:.7});return true}
   msg('No Bangla voice is available here. Use the English spelling as a guide.')
@@ -318,7 +400,27 @@ function harder(l){const{u,n}=l,c=C[u],ws=l.x,old=C.slice(0,u).flatMap(k=>k.w),q
   if(n==4){ws.forEach(x=>q.push(ex('new',x),hear(x,c.s)));mix(ws).forEach(x=>q.push(fill(x)));mix(ws).slice(0,3).forEach(x=>q.push(type(x)));mix(ws).slice(0,2).forEach(x=>q.push(build(x,'b',c.s)))}
   if(n==5){q.push(chat(c.d[0],[]),chat(c.d[1],c.d[0].slice(0,2)));mix(ws).slice(0,3).forEach(x=>q.push(build(x,'b',c.s)));q.push(type(mix(c.w)[0]),type(mix(ws)[0]));mix(c.s).slice(0,3).forEach(x=>q.push(fill(x)));q.push(chat(c.d[0],[]),chat(c.d[1],c.d[0].slice(0,2)))}
   return q}
-function lesson(id){const l=BY[id];if(l.u>=PART2)return harder(l);if(l.slow)return gentle(l);const{u,n}=l,c=C[u],h=Math.ceil(c.w.length/2),q=[];
+// A story: hear or read it, answer three questions, then see all of it with the English
+const story=l=>[{k:'story',b:l.id,u:l.u},...l.tale.q.map(y=>({k:'ask',b:y.a[0],q:y.q,u:l.u,o:mix(y.a.map(b=>({b})))})),{k:'told',b:l.id,u:l.u}];
+const voiced=x=>x.b+(x.v=='B'&&x.two?'|2':''),lines=u=>TALES[u].l.map(x=>({...x,two:x.v=='B'}));
+let run=0;const quiet=()=>{run++;player.pause()};
+// Plays every line in turn. Returns true if it reached the end.
+async function playAll(u){quiet();const me=run,L=lines(u),b=$('#all'),bar=$('#lines');
+  for(let i=0;i<L.length;i++){if(bar)bar.textContent=`Line ${i+1} of ${L.length}`;
+    if(!await say(voiced(L[i]))||me!=run)return false;
+    const ok=await new Promise(r=>{if(player.ended)return r(true);player.onended=()=>r(true);player.onpause=()=>{if(!player.ended)r(false)}});
+    if(!ok||me!=run){if(me==run&&bar)bar.textContent='Stopped. Tap to play it from the start.';return false}
+    await new Promise(r=>setTimeout(r,350));if(me!=run)return false}
+  if(bar)bar.textContent='Tap to hear it again.';const x=P?.q[P.i];if(x?.k=='story'){x.heard=true;ready()}return true}
+// Sentences whose words can be tapped for their meaning
+const bare=w=>nf(w.replace(/[?,।]/g,'')),taps=(b,skip=-1)=>b.split(' ').map((w,i)=>i!=skip&&G[bare(w)]?`<button class="tw" data-w="${esc(bare(w))}">${esc(w)}</button>`:esc(w)).join(' ');
+const hideTip=()=>{$('#tip').hidden=true};
+function showTip(b){const w=b.dataset.w,t=$('#tip');t.innerHTML=`<b lang="bn">${esc(w)}</b> <span>${esc(R[w]||'')}</span><div>${esc(G[w])}</div>`;t.hidden=false;const a=b.getBoundingClientRect(),z=t.getBoundingClientRect();
+  t.style.left=Math.max(10,Math.min(innerWidth-z.width-10,a.left+a.width/2-z.width/2))+'px';t.style.top=(a.top-z.height-8>4?a.top-z.height-8:a.bottom+8)+'px'}
+addEventListener('scroll',hideTip,{passive:true});
+const script=(u,en)=>lines(u).map(y=>`<div class="line${y.two?' me':''}"><div class="bub"><div class="row">${sayBtn(voiced(y))}<div><b lang="bn">${taps(y.b)}</b>${rom(y)}${en?`<span class="en">${esc(y.e)}</span>`:''}</div></div></div></div>`).join('');
+const playBtn=`<div class="playall"><button class="say xl" id="all" aria-label="Play the conversation">${spk}</button><p id="lines" role="status">Tap to play the conversation.</p></div>`;
+function lesson(id){const l=BY[id];if(l.tale)return story(l);if(l.u>=PART2)return harder(l);if(l.slow)return gentle(l);const{u,n}=l,c=C[u],h=Math.ceil(c.w.length/2),q=[];
   if(n<2){const ws=n?c.w.slice(h):c.w.slice(0,h);
     for(let i=0;i<ws.length;i+=2){const two=ws.slice(i,i+2);two.forEach(x=>q.push(ex('new',x)));mix(two).forEach(x=>q.push(mean(x,c.w)))}
     q.push(pairs(ws));mix(ws).slice(0,3).forEach(x=>q.push(speak(x,c.w)));mix(ws).slice(0,2).forEach(x=>q.push(hear(x,c.w)));
@@ -328,7 +430,7 @@ function lesson(id){const l=BY[id];if(l.u>=PART2)return harder(l);if(l.slow)retu
 function begin(id,q,title){P={id,title,q,i:0,n:q.length,wrong:0,first:0,bad:[]};reset();draw();scrollTo(0,0);cue()}
 // ---- Speaking. Record yourself, compare with the example, mark yourself. Recordings never leave the page and are dropped at the next question.
 let take=null,micOff=false;const mine=new Audio();
-const canTalk=()=>!micOff&&!window.claude&&!!navigator.mediaDevices?.getUserMedia&&!!window.MediaRecorder;
+const canTalk=()=>!micOff&&hasMic(),hasMic=()=>!window.claude&&!!navigator.mediaDevices?.getUserMedia&&!!window.MediaRecorder;
 const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}}; // iPhone: without this, playback can go to the quiet earpiece
 const stopRec=()=>{if(take?.rec?.state=='recording')take.rec.stop()};
 function dropTake(){const t=take;take=null;mine.pause();if(!t)return;clearTimeout(t.timer);if(t.rec?.state=='recording')t.rec.stop();t.stream?.getTracks().forEach(k=>k.stop());if(t.url)URL.revokeObjectURL(t.url);session('auto')}
@@ -344,32 +446,36 @@ async function record(){if(take?.wait)return;if(take?.rec?.state=='recording')re
 function paintTalk(){const b=$('#mic');if(!b)return;const on=take?.rec?.state=='recording',done=!!take?.url;b.classList.toggle('on',on);b.disabled=!!take?.wait;
   b.textContent=on?'Stop recording':done?'Record again':take?.wait?'Starting the mic':'Record yourself';$('#mine').hidden=!done;
   $('#talkmsg').textContent=on?'Recording. Say it now.':done?'Play both. Do they sound alike? If so, tap “Got it”. If not, record again.':'Listen to the example, then record yourself saying it.';ready()}
-function noTalk(){micOff=true;P.q=P.q.filter((y,i)=>i<P.i||y.k!='talk');reset();if(P.i>=P.q.length)finish();draw();scrollTo(0,0);cue()}
+function noTalk(){micOff=true;if(P.id=='saying'){reset();P=null;view='prac';draw();scrollTo(0,0);return}P.q=P.q.filter((y,i)=>i<P.i||y.k!='talk');reset();if(P.i>=P.q.length)finish();draw();scrollTo(0,0);cue()}
 addEventListener('pagehide',stopRec);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRec()});
-const reset=()=>{dropTake();pick=null;tray=[];checked=false;sel=null;solved=0};
+const reset=()=>{dropTake();run++;pick=null;tray=[];checked=false;sel=null;solved=0};
 function start(id){if(id[0]=='L'){const i=+id.slice(2);begin(id,letterStep(i),'Letters')}else{const l=BY[id],q=lesson(id);if(l.u<PART2&&canTalk())mix(l.x).slice(0,2).forEach(x=>q.push(ex('talk',x)));begin(id,q,C[l.u].t)}}
 // Review gets harder as an item is learned: recognise it, recall it, then type or build it
 // ---- Locks. A lesson opens when the one before it is finished. Passing a skip test opens every stop before the one tested for.
-const isOpen=id=>{const i=ids.indexOf(id),was=ids[i-1];return !!(S.openall||i<1||S.done[id]||S.skip[BY[id].u]||S.done[was]||S.skip[BY[was].u])};
+const isOpen=id=>{const y=BY[id];if(y.tale)return !!(S.openall||S.done[id]||S.skip[y.u]||S.done[LES[y.u].at(-1).id]);const i=ids.indexOf(id),was=ids[i-1];return !!(S.openall||i<1||S.done[id]||S.skip[BY[id].u]||S.done[was]||S.skip[BY[was].u])};
 const stopOpen=u=>isOpen(LES[u][0].id),PASS=2;
 // Ten questions on the earlier stops not finished yet, the nearest ones first
 function skipTest(u){const from=[];for(let k=u-1;k>=0;k--)if(!S.skip[k]&&LES[k].some(l=>!S.done[l.id]))from.push(k);if(!from.length)from.push(u-1);
   const ws=C.slice(0,u).flatMap(k=>k.w),ss=C.slice(0,u).flatMap(k=>k.s),used=new Set(),take=a=>{const x=mix(a).find(y=>!used.has(y.b));if(x)used.add(x.b);return x},q=[];
   for(let i=0;q.length<10&&i<60;i++){const c=C[from[i%from.length]],n=q.length%5,x=take(n%2?c.s:c.w);if(x)q.push(n%2?(x.alt&&n==1?fill(x):build(x,'b',ss,2)):n==0?mean(x,ws):speak(x,ws))}
   begin('test'+u,q,'Skip test');P.test=u;draw()}
+// Everything met so far, in finished lessons or in stops passed by a skip test
+const met=()=>{const m=new Map();for(const l of LES.flat())if(S.done[l.id]||S.skip[l.u])for(const x of S.skip[l.u]?[...C[l.u].w,...C[l.u].s]:l.x)m.set(x.b,{...x,u:l.u});return[...m.values()]};
+function listening(){const a=met(),w=a.filter(x=>!x.b.includes(' ')),s=a.filter(x=>x.b.includes(' '));begin('listen',mix(a).slice(0,10).map((x,i)=>i%3==2?type(x):hear(x,x.b.includes(' ')?(s.length>2?s:C[0].s):w.length>2?w:C[0].w)),'Listening')}
+function saying(){micOff=false;begin('saying',mix(met().filter(x=>x.u<PART2)).slice(0,6).map(x=>ex('talk',x)),'Speaking')}
 function reviewDue(){const ws=C.flatMap(u=>u.w),ss=C.flatMap(u=>u.s);begin('due',dueNow().slice(0,12).map(b=>{const x=FIND[b],lv=S.lv[b]||0;return ss.includes(x)?build(x,lv?'b':'e',ss):lv<1?mean(x,ws):lv<2?speak(x,ws):lv<3?hear(x,ws):type(x)}),'Review')}
 function review(){const ks=Object.keys(S.miss).filter(b=>FIND[b]).sort((a,b)=>S.miss[b]-S.miss[a]).slice(0,8);
   begin('review',ks.map(b=>{const x=FIND[b],s=C.flatMap(u=>u.s);return s.includes(x)?build(x,'e',s):Math.random()<.5?mean(x,C.flatMap(u=>u.w)):speak(x,C.flatMap(u=>u.w))}),'Tricky words')}
 function letters(set){begin('letters',mix(set).slice(0,8).flatMap(x=>[{...ex('letter',x),o:choices(x,set,'e')}]),'Letters')}
 
-const TITLE={new:'New to you',mean:'What does this mean?',speak:'How do you say this?',hear:'What do you hear?',pairs:'Match the pairs',build:'Build the sentence',letter:'Which sound does it make?',find:'Which letter makes this sound?',glyph:'A new letter',note:'How Bangla writing works',blend:'Read a word, sound by sound',read:'Read this word',rule:'How it works',fill:'Fill in the missing word',type:'Type what you hear',chat:'Choose a reply',talk:'Say it out loud'},CARD={talk:1,rule:1,new:1,glyph:1,note:1,blend:1};
+const TITLE={new:'New to you',mean:'What does this mean?',speak:'How do you say this?',hear:'What do you hear?',pairs:'Match the pairs',build:'Build the sentence',letter:'Which sound does it make?',find:'Which letter makes this sound?',glyph:'A new letter',note:'How Bangla writing works',blend:'Read a word, sound by sound',read:'Read this word',rule:'How it works',fill:'Fill in the missing word',type:'Type what you hear',chat:'Choose a reply',talk:'Say it out loud',story:'',ask:'',told:'Here is all of it'},CARD={story:1,told:1,talk:1,rule:1,new:1,glyph:1,note:1,blend:1};
 const chips=(a,j)=>`<div class="gloss">${a.map(([b,r,g],i)=>(i&&j?`<b>${j[i-1]||j[0]}</b>`:'')+`<span><b lang="bn">${esc(b)}</b><small>${esc(r)}</small>${g?esc(g):''}</span>`).join('')}</div>`;
 function drawPlay(){
   if(P.i>=P.q.length)return drawEnd();
   const x=P.q[P.i],bn=(t,x)=>`<span lang="bn">${esc(t)}</span>${S.rom&&x?`<span class="rom">${esc(x.r)}</span>`:''}`;let h='';
   const bub=(m)=>`<div class="ask">${bagh}<div class="bub">${m}</div></div>`;
   const opts=(f)=>`<div class="opts">${x.o.map((o,i)=>`<button class="op" data-pick="${i}" aria-pressed="false">${f(o)}</button>`).join('')}</div>`;
-  const word=`<div class="big" lang="bn">${esc(x.b)}</div>${rom(x)}`;
+  const word=`<div class="big" lang="bn">${x.b?.includes(' ')?taps(x.b):esc(x.b)}</div>${rom(x)}`;
   if(x.k=='new')h=bub(`<div class="row" style="margin:0">${sayBtn(x.b)}<div><div class="big" lang="bn">${esc(x.b)}</div><span class="rom">${esc(x.r)}</span></div></div>`)+(x.b.includes(' ')?`<div><p>Word by word</p>${chips(x.b.split(' ').map(t=>[t,R[t],G[t]]))}</div><div class="whole"><p>In natural English</p><p class="big">${esc(full(x.e))}</p></div>`:`<p class="big">${esc(cap(x.e))}</p>`);
   if(x.k=='note')h=bub('<div class="big">Letters hang from a line</div>')+`<p class="hint">Read from left to right. Every consonant has a soft “o” built in, so ম on its own is said “mo”.</p><p class="hint">To change that vowel, a small sign is added to the consonant:</p>${chips([['ম','mo'],['◌া','a'],['মা','ma']],['+','='])}`;
   if(x.k=='glyph')h=bub(`<div class="row" style="margin:0">${sayBtn(aloud(x.b))}<div class="glyph" lang="bn">${esc(x.b)}</div><div class="big">${esc(x.r)}</div></div>`)+`<p class="hint">${esc(x.h)}</p>`;
@@ -382,16 +488,20 @@ function drawPlay(){
   if(x.k=='hear')h=bub(sayBtn(x.b,'xl')+`<div id="heard"></div><button id="cant">Can't listen now</button>`)+opts(o=>esc(o.e));
   if(x.k=='build')h=bub(x.to=='e'?`<div class="row" style="margin:0">${sayBtn(x.b)}<div>${word}</div></div>`:`<div class="big">${esc(cap(x.e))}</div>`)+'<div class="tray" aria-label="Your answer"></div><div class="bank"></div>';
   if(x.k=='rule')h=bub(`<div class="big">${esc(x.g.t)}</div>`)+`<p class="hint">${esc(x.g.x)}</p><div>${x.g.r.map(y=>`<div class="word">${sayBtn(y.b)}<div><b lang="bn">${esc(y.b)}</b><span class="rom">${esc(y.r)}</span></div><div>${esc(y.e)}</div></div>`).join('')}</div>`;
-  if(x.k=='fill'){const gap=(s,j)=>s.split(' ').map((w,i)=>i==x.i?`<span class="gap">${checked?esc(w):'?'}</span>`:esc(w)).join(' ');h=bub(`<div class="big" lang="bn">${gap(x.b)}</div>${S.rom?`<span class="rom">${gap(x.r)}</span>`:''}`)+`<p class="hint">${esc(cap(x.e))}</p>`+opts(o=>bn(o.b,o))}
-  if(x.k=='chat')h=[...x.before.map((y,i)=>[y,i%2]),[x.ask,0]].map(([y,me])=>me?`<div class="line me"><div class="bub"><b lang="bn">${esc(y.b)}</b>${rom(y)}<span class="en">${esc(full(y.e))}</span></div></div>`:`<div class="line">${bagh}<div class="bub"><div class="row">${sayBtn(y.b)}<div><b lang="bn">${esc(y.b)}</b>${rom(y)}<span class="en">${esc(full(y.e))}</span></div></div></div></div>`).join('')+`<div class="opts one">${x.o.map((o,i)=>`<button class="op" data-pick="${i}" aria-pressed="false">${bn(o.b,o)}</button>`).join('')}</div>`;
+  if(x.k=='fill'){const gap=(s,j)=>s.split(' ').map((w,i)=>i==x.i?`<span class="gap">${checked?esc(w):'?'}</span>`:esc(w)).join(' ');h=bub(`<div class="big" lang="bn">${x.b.split(' ').map((w,i)=>i==x.i?`<span class="gap">?</span>`:taps(w)).join(' ')}</div>${S.rom?`<span class="rom">${gap(x.r)}</span>`:''}`)+`<p class="hint">${esc(cap(x.e))}</p>`+opts(o=>bn(o.b,o))}
+  if(x.k=='chat')h=[...x.before.map((y,i)=>[y,i%2]),[x.ask,0]].map(([y,me])=>me?`<div class="line me"><div class="bub"><b lang="bn">${taps(y.b)}</b>${rom(y)}<span class="en">${esc(full(y.e))}</span></div></div>`:`<div class="line">${bagh}<div class="bub"><div class="row">${sayBtn(y.b)}<div><b lang="bn">${taps(y.b)}</b>${rom(y)}<span class="en">${esc(full(y.e))}</span></div></div></div></div>`).join('')+`<div class="opts one">${x.o.map((o,i)=>`<button class="op" data-pick="${i}" aria-pressed="false">${bn(o.b,o)}</button>`).join('')}</div>`;
   if(x.k=='type')h=bub(x.again?`<div class="row" style="margin:0">${sayBtn(x.b)}<div><div class="big" lang="bn">${esc(x.b)}</div>${esc(cap(x.e))}</div></div>`:sayBtn(x.b,'xl')+`<div id="heard"></div><button id="cant">Can't listen now</button>`)+`<input id="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type what you hear" placeholder="Type it in English letters"><p class="hint">Close spellings count, so just write what it sounds like.</p>`;
+  const tale=TALES[x.u],ear=tale?.k=='listen';
+  if(x.k=='story')h=(ear?`<p class="hint">Listen to the conversation, then answer three questions about it. You can play it as often as you like.</p>${playBtn}${x.shown?script(x.u,x.en):''}`:`<p class="hint">Read this, then answer three questions about it. Tap a speaker to hear a line, or any word to see what it means.</p>${script(x.u,x.en)}`)+(tale.n?`<p class="hint">${esc(tale.n)}</p>`:'')+`<div class="row talk">${ear&&!x.shown?'<button id="words">Show the words</button>':`<button id="eng">${x.en?'Hide':'Show'} the English</button>`}</div><p class="hint small">The stories are new and not yet checked by a fluent speaker.</p>`;
+  if(x.k=='ask')h=opts(o=>esc(o.b)).replace('class="opts"','class="opts one"')+(ear?playBtn:script(x.u));
+  if(x.k=='told')h=script(x.u,true);
   if(x.k=='talk')h=bub(`<div class="row" style="margin:0">${sayBtn(x.b)}<div>${word}<b class="en">${esc(x.b.includes(' ')?full(x.e):cap(x.e))}</b></div></div>`)+`<div class="row talk"><button id="mic"></button><button id="mine" hidden>Play mine</button></div><p class="hint" id="talkmsg" role="status"></p><button id="notalk">Can’t speak now</button><p class="hint small">Your recording stays on this device and is deleted when you move on.</p>`;
   if(x.k=='pairs'){x.l??=mix(x.a.map((_,i)=>i));x.m??=mix(x.a.map((_,i)=>i));h=`<div class="opts">${x.l.map((l,i)=>`<button class="op" data-pair="b${l}" aria-pressed="false">${bn(x.a[l].b,x.a[l])}</button><button class="op" data-pair="e${x.m[i]}" aria-pressed="false">${esc(x.a[x.m[i]].e)}</button>`).join('')}</div>`}
   app.innerHTML=`<main id="play"><div class="ptop"><button id="x" aria-label="Leave lesson">×</button><div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${Math.round(P.i/P.q.length*100)}"><i style="width:${P.i/P.q.length*100}%"></i></div>${P.test!=null?`<span class="left">Mistakes ${P.wrong} of ${PASS}</span>`:''}</div>
-  <section class="ex"><h2 tabindex="-1">${x.again?'Try this one again':TITLE[x.k]}</h2>${h}</section>
-  <div class="foot" aria-live="polite"><div><p></p><button class="go" id="next">${CARD[x.k]?'Got it':'Check'}</button></div></div></main>`;
+  <section class="ex"><h2 tabindex="-1">${x.k=='story'?esc(tale.t):x.k=='ask'?esc(x.q):x.again?'Try this one again':TITLE[x.k]}</h2>${h}</section>
+  <div class="foot" aria-live="polite"><div><p></p><button class="go" id="next">${x.k=='story'?'Start questions':CARD[x.k]?'Got it':'Check'}</button></div></div></main>`;
   if(x.k=='build')tiles();if(x.k=='talk')paintTalk();ready();$('h2',app).focus({preventScroll:true})}
-function ready(){const x=P.q[P.i];$('#next').disabled=x.k=='talk'?!take?.url:!(checked||CARD[x.k]||(x.k=='build'?tray.length:x.k=='pairs'?false:x.k=='type'?$('#ans').value.trim():pick!=null))}
+function ready(){const x=P.q[P.i];$('#next').disabled=x.k=='story'&&TALES[x.u].k=='listen'?!(x.heard||x.shown):x.k=='talk'?!take?.url:!(checked||CARD[x.k]||(x.k=='build'?tray.length:x.k=='pairs'?false:x.k=='type'?$('#ans').value.trim():pick!=null))}
 function tiles(){const x=P.q[P.i],l=x.to=='b'?' lang="bn"':'',t=(i,a)=>`<button class="op" ${a}="${i}"${l}>${esc(x.tiles[i])}${x.to=='b'&&S.rom?`<span class="rom">${esc(R[x.tiles[i]])}</span>`:''}</button>`;
   $('.tray').innerHTML=tray.map(i=>t(i,'data-out')).join('');$('.bank').innerHTML=x.tiles.map((_,i)=>tray.includes(i)?'':t(i,'data-in')).join('');ready()}
 function verdict(ok,title,line){checked=true;if(P.q[P.i].k!='pairs')player.pause();fx(ok?'good':'bad');const f=$('.foot');f.classList.add(ok?'good':'bad');$('p',f).innerHTML=`<strong>${esc(title)}</strong>${line}`;$('#next').textContent='Continue';ready();$('#next').focus()}
@@ -401,26 +511,50 @@ const SPELL=new Set([...Object.values(R),...[...ALL,...C.slice(PART2).flatMap(c=
 function typedOk(t,x){const a=plain(t),b=plain(x.r);if(a==b||a==plain(x.b))return true;const A=a.split(' '),B=b.split(' ');
   if(A.length!=B.length)return a.replace(/ /g,'')==b.replace(/ /g,'');
   return A.every((w,i)=>w==B[i]||!SPELL.has(w)&&far(w,B[i])<=(B[i].length>3?1:0))}
+// ---- Why an answer was wrong, in one or two plain sentences
+const whoFor=(f,t)=>f[1]==t&&f[2]==t?'tumi (you, to a friend), shey (he, she) and tara (they)':WHO[f.indexOf(t)];
+const q1=t=>`“${esc(t)}”`,sp=t=>q1(R[t]||FIND[t]?.r||t);
+function whyWord(got,want){const f=FORMS.find(l=>l.includes(got)&&l.includes(want));
+  if(f)return`${sp(got)} is the form for ${whoFor(f,got)}. This sentence needs the form for ${whoFor(f,want)}: ${sp(want)}.`;
+  if(OWNER[want]==got)return`${sp(got)} only means ${q1(G[got])}. To show who owns something, the ending changes: ${sp(want)}, ${q1(G[want])}.`;
+  if(PLACED[want]==got)return`${sp(got)} only names the place. To say “at” or “to” it, add an ending: ${sp(want)}.`;
+  if(G[got]&&G[want]&&G[got]!=G[want])return`${sp(got)} means ${q1(G[got])}. Here you need ${sp(want)}, ${q1(G[want])}.`;
+  return`You need ${sp(want)} here, not ${sp(got)}.`}
+function whyBuild(x){const want=x[x.to].split(' '),got=tray.map(i=>x.tiles[i]),bn=x.to=='b',nm=t=>bn?sp(t):q1(t),mean=t=>bn&&G[t]?`, which means ${q1(G[t])}`:'';
+  const left=[...got],miss=want.filter(t=>{const i=left.indexOf(t);if(i<0)return true;left.splice(i,1)});
+  if(!miss.length&&!left.length){if(bn&&got.at(-1)!=want.at(-1)&&FORMS.some(l=>l.includes(want.at(-1))))return`Those are the right words in the wrong order. In Bangla the verb usually goes last: ${nm(want.at(-1))}.`;
+    const i=want.findIndex((t,i)=>t!=got[i]);return`Those are the right words in the wrong order. ${nm(want[i])} comes ${i?`after ${nm(want[i-1])}`:'first'}.`}
+  if(miss.length==1&&left.length==1)return bn?whyWord(left[0],miss[0]):`You used ${nm(left[0])} where ${nm(miss[0])} belongs.`;
+  if(!left.length)return`You left out ${miss.slice(0,2).map(t=>nm(t)+(miss.length==1?mean(t):'')).join(' and ')}.`;
+  if(!miss.length)return`You don’t need ${nm(left[0])} here${mean(left[0])?mean(left[0]).replace(', which',': it'):''}.`;
+  return`You are missing ${miss.slice(0,2).map(nm).join(' and ')}.`}
+function why(x){const o=x.o?.[pick];
+  if(x.k=='fill')return whyWord(o.b,x.ans);if(x.k=='build')return whyBuild(x);
+  if(x.k=='mean'||x.k=='hear')return`${q1(cap(o.e))} would be ${q1(o.r)}.`;if(x.k=='speak'||x.k=='chat')return`You picked ${q1(o.r)}, which means ${q1(o.e)}.`;
+  if(x.k=='read')return`${q1(o.r)} is written <span lang="bn">${esc(o.b)}</span>.`;if(x.k=='letter')return`${q1(o.e)} is the sound of <span lang="bn">${esc(o.b)}</span>.`;if(x.k=='find')return`<span lang="bn">${esc(o.b)}</span> sounds like ${q1(o.e)}.`;
+  if(x.k=='ask'){const y=TALES[x.u].l[PROOF[x.u][TALES[x.u].q.findIndex(y=>y.q==x.q)]];return`It comes from this line: <span lang="bn">${esc(y.b)}</span> ${esc(y.e)}`}
+  if(x.k=='type'){const a=$('#ans').value.trim().split(/\s+/),w=x.r.split(' ');if(a.length!=w.length)return`There ${w.length==1?'is 1 word':`are ${w.length} words`} here and you typed ${a.length}.`;if(w.length==1)return'Play it again and compare it with the spelling above.';const i=w.findIndex((t,i)=>!typedOk(a[i],{b:x.b.split(' ')[i],r:t}));return i<0?'':`Listen again to word ${i+1}: it is ${q1(w[i])}, and you typed ${q1(a[i])}.`}
+  return''}
 function check(){const x=P.q[P.i];let ok;
   if(x.k=='build'){const he=s=>/^(ও|সে) /.test(x.b)?s.replace(/^she /,'he '):s;ok=he(tray.map(i=>x.tiles[i]).join(' '))===he(x[x.to]);$$('.tray .op,.bank .op').forEach(b=>b.disabled=true)}
   else if(x.k=='type'){const f=$('#ans');ok=typedOk(f.value,x);f.readOnly=true;f.blur()}
   else{ok=x.o[pick].b===(x.ans||x.b);$$('[data-pick]').forEach((b,i)=>{b.disabled=true;if(x.o[i].b===(x.ans||x.b))b.classList.add('good');else if(i===pick)b.classList.add('bad')})}
   if(ok){if(!x.again)P.first++;if(S.miss[x.b]&&!x.again&&--S.miss[x.b]<1)delete S.miss[x.b]}
-  else{P.wrong++;P.bad.push(x.b);if(FIND[x.b]&&P.test==null)S.miss[x.b]=Math.min(5,(S.miss[x.b]||0)+1);if(P.test==null)P.q.push({...x,again:true})}
+  else{P.wrong++;P.bad.push(x.b);if(FIND[x.b]&&P.test==null)S.miss[x.b]=Math.min(5,(S.miss[x.b]||0)+1);if(P.test==null){const a={...x,again:true},t=P.q.findIndex(y=>y.k=='told');t<0?P.q.push(a):P.q.splice(t,0,a)}}
   save();
-  const ans=x.k=='letter'||x.k=='find'?`<span lang="bn">${esc(x.b)}</span> sounds like “${esc(x.e)}”`:`<span lang="bn">${esc(x.b)}</span> (${esc(x.r)}): ${esc(x.e)}`;
-  verdict(ok,ok?['Darun! (Great!)','Shabash! (Well done!)','Thik achhe! (Correct!)'][P.i%3]:'Not quite',ans)}
+  const ans=x.k=='ask'?`The answer is: ${esc(x.b)}`:x.k=='letter'||x.k=='find'?`<span lang="bn">${esc(x.b)}</span> sounds like “${esc(x.e)}”`:`<span lang="bn">${esc(x.b)}</span> (${esc(x.r)}): ${esc(x.e)}`;
+  verdict(ok,ok?['Darun! (Great!)','Shabash! (Well done!)','Thik achhe! (Correct!)'][P.i%3]:'Not quite',ans+(ok?'':`<span class="why">${why(x)}</span>`))}
 function next(){if($('#next').disabled)return;if(checked||CARD[P.q[P.i].k]){P.i++;if(P.test!=null&&P.wrong>PASS)P.i=P.q.length;reset();if(P.i>=P.q.length)finish();draw();scrollTo(0,0);cue()}else check()}
 // Listening questions and conversations speak first, as part of the tap that opened them
 function cue(){const x=P?.q[P.i];if(x&&S.tapsay!==false){if(x.k=='hear'||x.k=='type')say(x.b);if(x.k=='chat')say(x.ask.b)}}
 function finish(){if(P.test!=null){P.xp=0;if(P.wrong>PASS)return;for(let k=0;k<P.test;k++)S.skip[k]=1;P.xp=10}
-  fx('end');for(const b of new Set(P.q.map(x=>x.b)))if(FIND[b]){if(P.bad.includes(b))plan(b,0);else if(P.id=='due')plan(b,Math.min(5,(S.lv[b]||0)+1));else if(S.due[b]==null)plan(b,0)}for(const x of P.q)if(x.k=='pairs')for(const y of x.a)if(FIND[y.b]&&S.due[y.b]==null)plan(y.b,0);if(P.test==null)P.xp=['letters','review','due'].includes(P.id)?10:15;if(!P.wrong&&P.test==null)P.xp+=5;S.days[day()]=(S.days[day()]||0)+P.xp;if(P.id.includes('-'))S.done[P.id]=(S.done[P.id]||0)+1;save()}
+  fx('end');for(const b of new Set(P.q.map(x=>x.b)))if(FIND[b]){if(P.bad.includes(b))plan(b,0);else if(P.id=='due')plan(b,Math.min(5,(S.lv[b]||0)+1));else if(S.due[b]==null)plan(b,0)}for(const x of P.q)if(x.k=='pairs')for(const y of x.a)if(FIND[y.b]&&S.due[y.b]==null)plan(y.b,0);if(P.test==null)P.xp=['letters','review','due','listen','saying'].includes(P.id)?10:15;if(!P.wrong&&P.test==null)P.xp+=5;S.days[day()]=(S.days[day()]||0)+P.xp;if(P.id.includes('-'))S.done[P.id]=(S.done[P.id]||0)+1;save()}
 function drawEnd(){if(P.test!=null){const ok=P.wrong<=PASS,u=P.test;app.innerHTML=`<main id="play"><section class="ex end">${bagh}<h1 tabindex="-1">${ok?`Stop ${u+1} is open`:'Not quite yet'}</h1><p>${ok?`You can start “${esc(C[u].t)}” now. The earlier lessons are open too, if you want them.`:`The test allows ${PASS} mistakes. Carry on with the lessons, or try again whenever you like.`}</p><button class="go" ${ok?`data-go="${LES[u][0].id}"`:`data-test="${u}"`}>${ok?`Start stop ${u+1}`:'Try again'}</button><button id="home">Back to the journey</button></section></main>`;$('h1').focus({preventScroll:true});return}
- app.innerHTML=`<main id="play"><section class="ex end">${bagh}<h1 tabindex="-1">${P.wrong?'Lesson complete':'Not one mistake!'}</h1><p>${P.id[0]=='L'?`Letters step ${+P.id.slice(2)+1} is stamped.`:P.id.includes('-')?`Your ${esc(C[BY[P.id].u].p)} ticket is stamped.`:'Good practice. That makes the next lesson easier.'}</p>
- <dl><div><dt>Points</dt><dd>+${P.xp}</dd></div><div><dt>Mistakes</dt><dd>${P.wrong}</dd></div><div><dt>Day streak</dt><dd>${streak()}</dd></div></dl><button class="go" id="home">${P.id[0]=='L'||P.id=='letters'?'Back to letters':'Back to the journey'}</button></section></main>`;$('h1').focus({preventScroll:true})}
+ app.innerHTML=`<main id="play"><section class="ex end">${bagh}<h1 tabindex="-1">${P.wrong?'Lesson complete':'Not one mistake!'}</h1><p>${P.id[0]=='L'?`Letters step ${+P.id.slice(2)+1} is stamped.`:BY[P.id]?.tale?'You followed a whole story in Bangla.':P.id.includes('-')?`Your ${esc(C[BY[P.id].u].p)} ticket is stamped.`:'Good practice. That makes the next lesson easier.'}</p>
+ <dl><div><dt>Points</dt><dd>+${P.xp}</dd></div><div><dt>Mistakes</dt><dd>${P.wrong}</dd></div><div><dt>Day streak</dt><dd>${streak()}</dd></div></dl><button class="go" id="home">${P.id[0]=='L'||P.id=='letters'?'Back to letters':['review','listen','saying'].includes(P.id)||view=='prac'?'Back to practice':'Back to the journey'}</button></section></main>`;$('h1').focus({preventScroll:true})}
 
 // ---- Main screens
-const ids=Object.keys(BY),nextL=()=>STEPS.findIndex((_,i)=>!S.done['L-'+i]);
+const ids=Object.keys(BY).filter(k=>!BY[k].tale),nextL=()=>STEPS.findIndex((_,i)=>!S.done['L-'+i]);
 const scene=`<svg viewBox="0 0 600 420" role="img" aria-label="A smiling tiger in a red scarf rowing a painted wooden boat at sunrise">
 <circle cx="385" cy="170" r="150" fill="#ff8a3c"/><circle cx="385" cy="170" r="112" fill="#ffab4d"/>
 <clipPath id="bank"><path d="M-10 424Q0 262 120 236L300 0H2000V424z"/></clipPath><path clip-path="url(#bank)" d="M0 262q60-52 120-26 50-60 120-14 70-30 130 6 80-50 230-6 200 40 1400 0v80H0z" fill="#3f9a7c"/>
@@ -436,47 +570,65 @@ const scene=`<svg viewBox="0 0 600 420" role="img" aria-label="A smiling tiger i
 <g fill="#ffd23d">${[180,240,300,360,420].map(x=>`<circle cx="${x}" cy="362" r="8"/>`).join('')}</g><g fill="#d8155a">${[210,270,330,390].map(x=>`<circle cx="${x}" cy="363" r="6"/>`).join('')}</g></g>
 <path clip-path="url(#bank)" d="M0 378q40-14 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0v50H0z" fill="#056a78"/><path d="M40 402h70M250 408h90M470 400h64" stroke="#6fc9cd" stroke-width="5" stroke-linecap="round"/></svg>`;
 function shell(body){const st=streak();app.innerHTML=`<header><div class="in"><span class="logo">Bagh Bangla</span><div class="stats"><span><b>${st}</b> day streak</span><span><b>${total()}</b> points</span></div>
- <nav aria-label="Main">${[['trip','Journey'],['abc','Letters'],['words','Words']].map(([v,t])=>`<button data-view="${v}"${v==view?' aria-current="page"':''}>${t}</button>`).join('')}</nav></div></header><main>${body}</main>`}
-function drawTrip(){const nx=ids.find(i=>!S.done[i]&&!S.skip[BY[i].u]),l=BY[nx||'0-0'],u=l.u,nl=nextL(),t=S.days[day()]||0,due=dueNow().length;
- shell(`<section class="hero"><div class="in"><div class="txt"><h1>${nx?(nx=='0-0'?'Learn Bangla, one stop at a time':`Next: ${esc(C[u].t.toLowerCase())}`):'You reached the sea!'}</h1>
- <p>${nx?`Stop ${u+1}: ${esc(C[u].p)}, ${PLACE[u]}. ${l.t}, about ${Math.round(lesson(l.id).length/5)*5} short steps.${l.slow?' No Bangla needed.':''}`:'You have finished the journey. Repeat any lesson to keep it fresh.'}</p><button class="go" data-go="${nx||'0-0'}">${nx=='0-0'?'Start first lesson':nx?'Continue':'Go round again'}</button>${nl<0?'':`<button class="alt" data-go="L-${nl}">Letters, step ${nl+1} of ${STEPS.length}</button>`}
- <div class="goal">Today: ${t} of ${GOAL} points<div class="bar"><i style="width:${Math.min(100,t/GOAL*100)}%"></i></div></div></div>${scene}</div></section>
+ <nav aria-label="Main">${[['trip','Journey'],['abc','Letters'],['prac','Practice'],['words','Words']].map(([v,t])=>`<button data-view="${v}"${v==view?' aria-current="page"':''}>${t}</button>`).join('')}</nav></div></header><main>${body}</main>`}
+function drawTrip(){let nx=ids.find(i=>!S.done[i]&&!S.skip[BY[i].u]);
+ // After a stop's last lesson its story comes next, unless the next stop is already under way
+ const was=nx?BY[nx].u-1:C.length-1;if(was>=0&&(!nx||nx==LES[was+1][0].id)&&S.done[LES[was].at(-1).id]&&!S.done[was+'-s'])nx=was+'-s';
+ const l=BY[nx||'0-0'],u=l.u,nl=nextL(),t=S.days[day()]||0,due=dueNow().length,fr=streakInfo();
+ shell(`<section class="hero"><div class="in"><div class="txt"><h1>${nx?(nx=='0-0'?'Learn Bangla, one stop at a time':l.tale?`Story: ${esc(l.t)}`:`Next: ${esc(C[u].t.toLowerCase())}`):'You reached the sea!'}</h1>
+ <p>${nx?`Stop ${u+1}: ${esc(C[u].p)}, ${PLACE[u]}. ${l.tale?l.sub:l.t}, about ${Math.round(lesson(l.id).length/5)*5} short steps.${l.slow?' No Bangla needed.':''}`:'You have finished the journey. Repeat any lesson to keep it fresh.'}</p><button class="go" data-go="${nx||'0-0'}">${nx=='0-0'?'Start first lesson':nx?'Continue':'Go round again'}</button>${nl<0?'':`<button class="alt" data-go="L-${nl}">Letters, step ${nl+1} of ${STEPS.length}</button>`}
+ <div class="goal">Today: ${t} of ${GOAL} points<div class="bar"><i style="width:${Math.min(100,t/GOAL*100)}%"></i></div><p class="frz">${fr.saved?'A streak freeze covered yesterday, so your streak is safe. ':''}Streak freezes left: ${fr.left}</p><button class="alt" id="tocan">What you can say now</button></div></div>${scene}</div></section>
  ${due?`<section class="due"><div class="in"><div><h2>${due} ${due==1?'item':'items'} ready to review</h2><p>A quick review now helps you remember for longer.</p></div><button class="go" id="due">Review ${Math.min(12,due)} now</button></div></section>`:''}
- <div>${C.map((c,u)=>`<section class="stop"><div class="in">${u==0?'<p class="part">Part 1: First words</p>':u==PART2?'<p class="part">Part 2: Make your own sentences</p><p class="tip" style="margin:0 0 18px">New, and not yet checked by a fluent speaker. Some words or sounds may be wrong.</p>':''}<div class="top"><div><h2>${esc(c.t)}</h2><p>Stop ${u+1}: ${esc(c.p)}, ${PLACE[u]}</p></div>${stopOpen(u)?'':`<button class="skip" data-test="${u}">Know this already? Take the skip test</button>`}</div><div class="tix">${LES[u].map(l=>`<button class="tik${l.id==nx?' next':isOpen(l.id)?'':' lock'}" data-go="${l.id}">${isOpen(l.id)?'':'<svg class="pad" viewBox="0 0 24 24" role="img" aria-label="Locked"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="4" y="11" width="16" height="10" rx="2.5" fill="currentColor"/></svg>'}${l.t}<small>${esc(cap(l.sub?l.sub:l.n==2?l.x[0].e:l.x.slice(0,3).map(w=>w.e).join(', ')))}</small>${S.done[l.id]?'<span class="stamp">Stamped</span>':''}</button>`).join('')}</div><p class="tip">${esc(c.n)}</p></div></section>`).join('')}</div>
+ <div>${C.map((c,u)=>`<section class="stop"><div class="in">${u==0?'<p class="part">Part 1: First words</p>':u==PART2?'<p class="part">Part 2: Make your own sentences</p><p class="tip" style="margin:0 0 18px">New, and not yet checked by a fluent speaker. Some words or sounds may be wrong.</p>':''}<div class="top"><div><h2>${esc(c.t)}</h2><p>Stop ${u+1}: ${esc(c.p)}, ${PLACE[u]}</p></div>${stopOpen(u)?'':`<button class="skip" data-test="${u}">Know this already? Take the skip test</button>`}</div><div class="tix">${[...LES[u],BY[u+'-s']].map(l=>`<button class="tik${l.tale?' tale':''}${l.id==nx?' next':isOpen(l.id)?'':' lock'}" data-go="${l.id}">${isOpen(l.id)?'':'<svg class="pad" viewBox="0 0 24 24" role="img" aria-label="Locked"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="4" y="11" width="16" height="10" rx="2.5" fill="currentColor"/></svg>'}${l.tale?'Story: '+esc(l.t):l.t}<small>${esc(cap(l.sub?l.sub:l.n==2?l.x[0].e:l.x.slice(0,3).map(w=>w.e).join(', ')))}</small>${S.done[l.id]?'<span class="stamp">Stamped</span>':''}</button>`).join('')}</div><p class="tip">${esc(c.n)}</p></div></section>`).join('')}</div>
  <footer><div class="in">Finish a lesson to open the next one. Missed questions come back before the lesson ends.<br>The voice is computer-generated with Piper, from a model trained on Bangla recordings by Google (OpenSLR 37, CC BY-SA 4.0) and Carnegie Mellon University.<br>${cloud?'Your progress saves to your Claude account.':kept?'Your progress saves in this browser only.':'This browser is not keeping your progress. Copy your code before you leave.'} <button class="alt" id="bkopen" style="margin:0">Back up or restore progress</button></div></footer>`)}
 function drawAbc(){const g=a=>`<div class="abc">${a.map(x=>`<button data-say="${esc(x.b)}" aria-label="${esc(x.b)}, sounds like ${esc(x.r)}"><b lang="bn">${esc(x.b)}</b><span>${esc(x.r)}</span></button>`).join('')}</div>`;
  const nl=nextL();shell(`<div class="in page"><h1>Bangla letters</h1><p>Start at step 1. Each step teaches three to five letters, then has you read real words made only from letters you know.</p>
  <div class="tix steps">${STEPS.map((t,i)=>`<button class="tik${i==nl?' next':''}" data-go="L-${i}">Step ${i+1}<small lang="bn">${t.g.map(g=>esc(g.b)).join('  ')}</small>${S.done['L-'+i]?'<span class="stamp">Stamped</span>':''}</button>`).join('')}</div>
  <h1>All the letters</h1><p>Tap a letter to hear it. An h after a letter means a puff of air, and a dot below means the tongue curls back.</p>
  <h2>Vowels</h2>${g(VOW)}<div class="row"><button class="go" data-abc="v">Practise vowels</button></div><h2>Consonants</h2>${g(CON)}<button class="go" data-abc="c">Practise consonants</button></div>`)}
+const stopDone=u=>!!S.skip[u]||LES[u].every(l=>S.done[l.id]);
+function drawPrac(){const m=Object.keys(S.miss).filter(b=>FIND[b]).length,due=dueNow().length,a=met(),talk=a.some(x=>x.u<PART2),n=C.filter((_,u)=>stopDone(u)).length,fr=streakInfo();
+ const card=(id,t,s,on)=>`<button class="tik" id="${id}"${on?'':' disabled'}>${t}<small>${s}</small></button>`,first='Finish your first lesson to open this';
+ shell(`<div class="in page"><h1>Practice</h1><p>Pick what you want to work on. It all uses words you have already met.</p>
+ <div class="tix">${card('due','Review',due?`${due} ${due==1?'item is':'items are'} ready`:a.length?'Nothing is due right now':first,due)}${card('rev','Mistakes',m?`${m} tricky ${m==1?'item':'items'} to fix`:'No mistakes waiting',m)}${card('plis','Listening',a.length?'Hear it, then choose or type':first,a.length)}${card('psay','Speaking',!hasMic()?'The microphone is not available here':talk?'Record yourself and compare':first,hasMic()&&talk)}</div>
+ <h1>Stories</h1><p>Hear or read a short story, then answer three questions.</p><div class="tix">${TALES.map((s,u)=>{const l=BY[u+'-s'],ok=isOpen(l.id);return`<button class="tik${ok?'':' lock'}" data-go="${l.id}">${esc(s.t)}<small>${ok?l.sub:`Opens after stop ${u+1}`}</small>${S.done[l.id]?'<span class="stamp">Stamped</span>':''}</button>`}).join('')}</div>
+ <h1 id="can">What you can say now</h1><p>${n?`You can do ${n} of these ${C.length} things in Bangla.`:'Finish a stop and it will be ticked off here.'}</p>
+ <div class="can">${C.map((c,u)=>{const ok=stopDone(u),k=LES[u].filter(l=>S.done[l.id]).length;return ok?`<details class="yes"><summary>${CAN[u]}</summary>${c.s.slice(0,3).map(x=>`<div class="word">${sayBtn(x.b)}<div><b lang="bn">${esc(x.b)}</b><span class="rom">${esc(x.r)}</span></div><div>${esc(full(x.e))}</div></div>`).join('')}</details>`:`<p>${CAN[u]}<small>${k} of ${LES[u].length} lessons done</small></p>`}).join('')}</div>
+ <h1>Streak freezes</h1><p>You have ${fr.left} of ${FREEZES}. If you miss a day, a freeze is used and your streak carries on. You earn one for every 5 days you practise.</p></div>`)}
 function drawWords(){const m=Object.keys(S.miss).filter(b=>FIND[b]).length;
  shell(`<div class="in page"><h1>Words and phrases</h1><p>${m?`You have ${m} tricky ${m==1?'item':'items'} from past lessons.`:'Anything you miss in a lesson is collected here to practise.'}</p>
  <div class="row"><input type="search" id="find" placeholder="Search English or Bangla" aria-label="Search words">${m?'<button class="go" id="rev">Practise tricky words</button>':''}</div>
  <label><input type="checkbox" id="rom"${S.rom?' checked':''}> Show English spelling of Bangla</label><label><input type="checkbox" id="tapsay"${S.tapsay!==false?' checked':''}> Say Bangla choices aloud when tapped</label><label><input type="checkbox" id="sfx"${S.sfx!==false?' checked':''}> Button sounds</label><label><input type="checkbox" id="openall"${S.openall?' checked':''}> Unlock all lessons</label><div id="list"></div></div>`);app.classList.toggle('norom',!S.rom);list('')}
 function list(q){q=q.trim().toLowerCase();const a=ALL.filter(x=>(x.b+' '+x.r+' '+x.e).toLowerCase().includes(q));$('#list').innerHTML=a.map(x=>`<div class="word">${sayBtn(x.b)}<div><b lang="bn">${esc(x.b)}</b><span class="rom">${esc(x.r)}</span></div><div>${esc(cap(x.e))}</div></div>`).join('')||'<p>No matches. Try a shorter word.</p>'}
-function draw(){P?drawPlay():view=='abc'?drawAbc():view=='words'?drawWords():drawTrip()}
+function draw(){hideTip();P?drawPlay():view=='abc'?drawAbc():view=='words'?drawWords():view=='prac'?drawPrac():drawTrip()}
 
 // ---- Events
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.say){stopRec();mine.pause();return void say(d.say)}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return hideTip();const d=b.dataset;
+ hideTip();if(d.w){run++;stopRec();mine.pause();showTip(b);if(S.tapsay!==false)say(d.w);return}
+ if(b.id=='all')return void playAll(P.q[P.i].u);
+ if(b.id=='words'||b.id=='eng'){const x=P.q[P.i];quiet();if(b.id=='words')x.shown=true;else x.en=!x.en;draw();return}
+ if(d.say){run++;stopRec();mine.pause();return void say(d.say)}
  if(b.id=='mic')return void record();
  if(b.id=='mine'){player.pause();mine.currentTime=0;return void mine.play().catch(()=>msg('That recording would not play. Please record again.'))}
  const bn=S.tapsay!==false&&choiceText(d);if(bn)say(bn);else if(b.id!='next'||checked||CARD[P?.q[P.i]?.k])fx('tap');
  if(d.view){view=d.view;draw();scrollTo(0,0)}
  else if(d.test)skipTest(+d.test);
- else if(d.go&&BY[d.go]&&!isOpen(d.go)){const l=BY[d.go];msg(stopOpen(l.u)?`Finish “${BY[ids[ids.indexOf(d.go)-1]].t}” first to open this.`:'Finish the stop before this one, or take its skip test.')}
+ else if(d.go&&BY[d.go]&&!isOpen(d.go)){const l=BY[d.go];msg(l.tale&&stopOpen(l.u)?'Finish the lessons in this stop first to open its story.':stopOpen(l.u)?`Finish “${BY[ids[ids.indexOf(d.go)-1]].t}” first to open this.`:'Finish the stop before this one, or take its skip test.')}
  else if(d.go)start(d.go);
  else if(d.abc)letters(d.abc=='v'?VOW:CON);
  else if(b.id=='rev')review();
  else if(b.id=='due')reviewDue();
+ else if(b.id=='plis')listening();
+ else if(b.id=='psay')saying();
+ else if(b.id=='tocan'){view='prac';draw();$('#can').scrollIntoView()}
  else if(b.id=='next')next();
- else if(b.id=='home'){view=P.id[0]=='L'||P.id=='letters'?'abc':'trip';P=null;draw();scrollTo(0,0)}
+ else if(b.id=='home'){view=P.id[0]=='L'||P.id=='letters'?'abc':['review','listen','saying'].includes(P.id)||view=='prac'?'prac':'trip';P=null;draw();scrollTo(0,0)}
  else if(b.id=='bkopen'){$('#code').value=toCode();$('#incode').value='';$('#bkmsg').textContent='';$('#bk').showModal()}
  else if(b.id=='bkx')$('#bk').close();
  else if(b.id=='copy'){const c=$('#code');try{await navigator.clipboard.writeText(c.value);$('#bkmsg').textContent='Copied.'}catch{c.focus();c.select();$('#bkmsg').textContent='Press and hold the selected code to copy it.'}}
  else if(b.id=='restore'){if(fromCode($('#incode').value)){$('#bk').close();draw();msg('Progress restored.')}else $('#bkmsg').textContent='That code does not look right. Copy all of it, starting with BAGH1.'}
  else if(b.id=='notalk')noTalk();
- else if(b.id=='x'){stopRec();$('#quit').showModal()}
+ else if(b.id=='x'){stopRec();quiet();$('#quit').showModal()}
  else if(b.id=='stay')$('#quit').close();
  else if(b.id=='leave'){$('#quit').close();dropTake();P=null;draw()}
  else if(b.id=='cant'){$('#heard').innerHTML=`<div class="big" lang="bn">${esc(P.q[P.i].b)}</div>${P.q[P.i].k=='type'?esc(cap(P.q[P.i].e)):`<span class="rom">${esc(P.q[P.i].r)}</span>`}`;b.hidden=true}
