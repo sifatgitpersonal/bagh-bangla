@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bagh Bangla</title>
+<meta name="description" content="Learn Bangla from zero in short lessons, with a tiger guide, real letters, and audio for every word.">
+<meta property="og:title" content="Bagh Bangla"><meta property="og:description" content="Learn Bangla from zero in short lessons, with a tiger guide, real letters, and audio for every word."><meta property="og:image" content="https://sifat-eng.github.io/bagh-bangla/icon.png">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Bagh Bangla">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b2a30);--ink:light-dark(#10282d,#f4f7f3);--soft:light-dark(#4d6268,#b4c9cb);
+--card:light-dark(#fff,#1d525c);--line:light-dark(#c9d6d6,#2f5c64);
+--sun:light-dark(#ffc21a,#a96a00);--sunink:light-dark(#2b1c00,#fff);
+--sea:light-dark(#00697a,#0a4e5b);--pink:#d8155a;--pinkd:#a30c41;
+--ok:light-dark(#0b7a4b,#5fdca4);--okbg:light-dark(#d9f5e6,#0f4a38);--no:light-dark(#b3172f,#ffa3ae);--nobg:light-dark(#ffe1e4,#562331);--pick:light-dark(#d6f1f4,#1b5a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body,#app{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,button{font-family:"Baloo Da 2","Hind Siliguri",sans-serif}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}h2{font-size:clamp(28px,4.5vw,38px);line-height:1.1;font-weight:800}
+button,input{font-size:17px;color:inherit}
+button{cursor:pointer;touch-action:manipulation;min-height:44px;border:0;background:none;font-weight:700}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+.go{background:var(--pink);color:#fff;border-radius:14px;padding:10px 26px;font-size:20px;box-shadow:0 4px 0 var(--pinkd)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pinkd)}
+/* Press feedback: raised buttons sink, flat ones dip */
+button{-webkit-tap-highlight-color:transparent}.op{box-shadow:0 4px 0 var(--line)}.op[aria-pressed=true]{box-shadow:0 4px 0 var(--sea)}.op.good{box-shadow:0 4px 0 var(--ok)}.op.bad{box-shadow:0 4px 0 var(--no)}
+.op:active:not(:disabled),.abc button:active{transform:translateY(4px);box-shadow:none!important}.tik:active{transform:translateY(3px);box-shadow:none}.say:active{transform:scale(.88)}nav button:active,.alt:active,.ptop button:active{opacity:.6}
+.go:disabled{background:var(--line);color:var(--soft);box-shadow:none;cursor:default}
+header{background:var(--sea);color:#fff}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:8px}
+.logo{font:800 24px "Baloo Da 2",sans-serif;margin-right:auto}
+nav{display:flex;gap:2px}nav button{padding:4px 13px;border-radius:10px}
+nav button[aria-current=page]{background:#fff;color:#004b57}header :focus-visible{outline-color:#ffc21a}
+.stats{display:flex;gap:16px;font-weight:600}.stats b{font-size:20px}
+.hero{background:var(--sun);color:var(--sunink);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:10px 28px}
+.hero .txt{padding-block:28px}.hero p{margin:12px 0 18px;max-width:42ch}
+.hero svg{display:block;width:100%;align-self:end;overflow:visible}
+.goal{margin-top:24px;font-weight:600}.bar{height:14px;border-radius:9px;background:#0003;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--pink);border-radius:9px;transition:width .3s}
+.stop{padding-block:32px}.stop:nth-child(3n+1){background:light-dark(#d8f0ee,#103a41)}.stop:nth-child(3n+2){background:var(--bg)}.stop:nth-child(3n){background:light-dark(#ffe3ea,#3b2336)}
+.stop .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 24px;margin-bottom:16px}
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tik{position:relative;display:block;text-align:left;background:var(--card);border-radius:12px;padding:14px 16px 14px 34px;min-height:96px;box-shadow:0 3px 0 #0002;line-height:1.25;font-size:20px}
+.tik::before{content:"";position:absolute;left:18px;top:8px;bottom:8px;border-left:3px dotted var(--line)}
+.tik small{display:block;font:500 15px/1.4 "Hind Siliguri",sans-serif;color:var(--soft);margin-top:4px}
+.tik.next{background:var(--pink);color:#fff}.tik.next small{color:#fff}
+.stamp{position:absolute;right:8px;bottom:6px;border:2px solid var(--ok);color:var(--ok);border-radius:8px;padding:0 8px;font-size:15px;transform:rotate(-7deg)}
+.tip{max-width:68ch;margin-top:16px;color:var(--soft)}
+.page{padding-block:30px 60px}.page>p{max-width:65ch;margin:8px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin:10px 0 28px}
+.abc button{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 4px}
+.abc b{display:block;font-size:36px;line-height:1.25}.abc span{font:500 15px "Hind Siliguri",sans-serif;color:var(--soft)}
+input[type=search]{flex:1 1 220px;height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-family:inherit}
+label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500}input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink)}
+.word{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.word b{font-size:20px;display:block;line-height:1.35}.rom{color:var(--soft);font-weight:500}
+.say{width:48px;height:48px;border-radius:50%;background:var(--sea);color:#fff;display:inline-grid;place-items:center;padding:0;flex:none}.say svg{width:24px}
+.say.xl{width:92px;height:92px}.say.xl svg{width:44px}
+#play{min-height:100%;display:flex;flex-direction:column}
+.ptop{display:flex;align-items:center;gap:14px;width:100%;max-width:760px;margin:auto;padding:12px 16px}.ptop .bar{flex:1;margin:0;background:var(--line)}
+.ptop button{width:44px;font-size:28px;line-height:1}
+.ex{flex:1;width:100%;max-width:760px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:20px}
+.ex h2{font-size:28px;outline:0}
+.ask{display:flex;gap:18px;align-items:center}.ask>svg{width:116px;flex:none}
+.big{font-size:34px;font-weight:700;line-height:1.35}.bub{background:var(--pick);border-radius:18px;padding:14px 20px;flex:0 1 auto}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.op{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;min-height:66px;font-size:21px;line-height:1.3}
+.op .rom{display:block;font:500 15px "Hind Siliguri",sans-serif}
+.op[aria-pressed=true]{border-color:var(--sea);background:var(--pick)}.op.good{border-color:var(--ok);background:var(--okbg)}.op.bad{border-color:var(--no);background:var(--nobg)}.op:disabled{cursor:default}.op.gone{opacity:.35}
+.tray,.bank{display:flex;flex-wrap:wrap;gap:10px}.tray{min-height:76px;border-block:2px solid var(--line);padding:8px 0;align-items:center}
+.bank .op,.tray .op{min-height:50px;padding:6px 15px}
+.foot{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:16px;border-top:2px solid var(--line)}.foot.good{background:var(--okbg)}.foot.bad{background:var(--nobg)}
+.foot>div{max-width:728px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.foot p{flex:1 1 240px}.foot strong{font-size:21px;display:block}.foot.good strong{color:var(--ok)}.foot.bad strong{color:var(--no)}
+.gloss{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gloss span{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 14px;text-align:center;line-height:1.35}.gloss b{display:block;font-size:24px}.gloss small{display:block;font-size:15px;color:var(--soft)}
+.hint{max-width:58ch;font-size:19px}.glyph{font-size:76px;line-height:1.3}.alt{margin-left:8px;text-decoration:underline;text-underline-offset:4px}.steps{margin-bottom:34px}.steps .tik{background:var(--pick)}.steps .tik.next{background:var(--pink)}
+.end{text-align:center;align-items:center;justify-content:center}.end svg{width:210px}.end dl{display:flex;gap:34px;margin:0}.end dd{margin:0;font:800 38px/1 "Baloo Da 2",sans-serif}
+dialog textarea{width:100%;font:16px/1.4 ui-monospace,monospace;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px;resize:vertical;margin-bottom:10px;overflow-wrap:anywhere}dialog{max-height:92vh;overflow:auto;border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:26px;max-width:min(400px,90vw)}dialog::backdrop{background:#0009}dialog p{margin:8px 0 18px}
+#msg{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 18px;width:max-content;max-width:90vw;z-index:5}
+footer{background:var(--sea);color:#fff;padding-block:22px}
+@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.hero svg{max-width:400px;margin:auto}.tix{grid-template-columns:minmax(0,1fr);gap:10px}.tik{min-height:78px}.ask>svg{width:82px}.big{font-size:27px}nav button{padding:4px 10px}}
+@media(prefers-reduced-motion:no-preference){.op.good{animation:pop .3s}.op.bad{animation:shake .3s}@keyframes pop{45%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.boat{animation:bob 4s ease-in-out infinite;transform-origin:300px 330px}@keyframes bob{50%{transform:translateY(5px) rotate(1deg)}}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bagh" viewBox="0 0 200 200">
+<circle cx="45" cy="50" r="27" fill="#e8741a"/><circle cx="155" cy="50" r="27" fill="#c95a0c"/><circle cx="46" cy="52" r="14" fill="#ffe9cf"/><circle cx="154" cy="52" r="14" fill="#f5d3ad"/>
+<path d="M100 26c49 0 80 32 80 78 0 44-34 72-80 72s-80-28-80-72c0-46 31-78 80-78z" fill="#f58a24"/>
+<path d="M138 35c27 13 42 38 42 69 0 44-34 72-80 72 44-14 62-72 38-141z" fill="#d96a12"/>
+<path d="M100 28l-9 27 9 11 9-11zM74 32l-2 22 12 9zM126 32l2 22-12 9zM21 94l28 5-28 9zM25 124l25-5-19 19zM179 94l-28 5 28 9zM175 124l-25-5 19 19z" fill="#2a1713"/>
+<path d="M100 108c12-14 50-6 48 24-2 26-26 37-48 37s-46-11-48-37c-2-30 36-38 48-24z" fill="#fff3e1"/>
+<ellipse cx="68" cy="90" rx="17" ry="19" fill="#fff"/><ellipse cx="132" cy="90" rx="17" ry="19" fill="#fff"/><circle cx="71" cy="92" r="10" fill="#17312f"/><circle cx="129" cy="92" r="10" fill="#17312f"/><circle cx="74" cy="88" r="3.5" fill="#fff"/><circle cx="132" cy="88" r="3.5" fill="#fff"/>
+<path d="M85 111h30c2 9-8 16-15 16s-17-7-15-16z" fill="#c41d55"/><path d="M78 135c4 22 40 22 44 0-13 7-31 7-44 0z" fill="#7b1631"/><path d="M89 146c4 8 18 8 22 0-6-4-16-4-22 0z" fill="#ff7e96"/>
+<path d="M58 131h2M66 141h2M140 131h2M132 141h2" stroke="#8b5b3b" stroke-width="5" stroke-linecap="round"/>
+</symbol></defs></svg>
+<div id="app"></div><div id="msg" role="status" hidden></div>
+<dialog id="quit"><h2>Leave this lesson?</h2><p>You'll lose your place in it. Finished lessons stay stamped.</p><div class="row" style="margin:0"><button class="go" id="stay">Keep going</button><button id="leave">Leave</button></div></dialog>
+<dialog id="bk"><h2>Your progress code</h2><p>Copy this code somewhere safe, such as a note to yourself. Paste it here on any phone or browser to get your progress back.</p><textarea id="code" rows="4" readonly aria-label="Your progress code"></textarea><div class="row"><button class="go" id="copy">Copy code</button></div><p style="margin-bottom:6px">Have a code already?</p><textarea id="incode" rows="2" aria-label="Paste a progress code" placeholder="Paste it here"></textarea><div class="row" style="margin:0"><button class="go" id="restore">Restore</button><button id="bkx">Close</button></div><p id="bkmsg" role="status" style="margin:10px 0 0"></p></dialog>
+<script>
+{
+// ---- Course: add or edit words and sentences here. [Bangla, romanised, English]
+const W=s=>s.split('|').map(x=>{const[b,r,e]=x.split('~');return{b,r,e}});
+const C=[
+{p:'Sundarbans',t:'Say hello',w:W('হ্যালো~hyalo~hello|ধন্যবাদ~dhonnobad~thank you|হ্যাঁ~hyã~yes|না~na~no|ভালো~bhalo~good|আমি~ami~I|তুমি~tumi~you|আমার~amar~my|নাম~nam~name|কেমন~kemon~how'),
+ s:W('আমি ভালো আছি~ami bhalo achhi~I am well|তুমি কেমন আছো~tumi kemon achho~how are you|আমার নাম রিনা~amar nam Rina~my name is Rina|তোমার নাম কী~tomar nam ki~what is your name'),
+ n:'Bangla has three words for “you”. Tumi is for friends. Use apni with elders and strangers, and leave tui to very close friends. Many Muslims greet with assalamu alaikum, many Hindus with nomoshkar.'},
+{p:'Barishal',t:'Meet the family',w:W('মা~ma~mother|বাবা~baba~father|ভাই~bhai~brother|বোন~bon~sister|বন্ধু~bondhu~friend|ছেলে~chhele~boy|মেয়ে~meye~girl|বাড়ি~bari~home'),
+ s:W('ও আমার ভাই~o amar bhai~he is my brother|ও আমার বন্ধু~o amar bondhu~she is my friend|আমার একটা বোন আছে~amar ekta bon achhe~I have a sister|আমার মা ভালো আছেন~amar ma bhalo achhen~my mother is well'),
+ n:'O means both “he” and “she”. There is no verb for “is” in “he is my brother”: you simply say “he my brother”.'},
+{p:'Old Dhaka',t:'Order some food',w:W('ভাত~bhat~rice|মাছ~machh~fish|পানি~pani~water|চা~cha~tea|ডাল~dal~lentils|ডিম~dim~egg|রুটি~ruti~flatbread|মিষ্টি~mishti~sweets'),
+ s:W('আমি ভাত খাই~ami bhat khai~I eat rice|আমি চা খাই~ami cha khai~I drink tea|আমি পানি চাই~ami pani chai~I want water|তুমি কি মাছ খাও~tumi ki machh khao~do you eat fish'),
+ n:'The verb goes last: “I rice eat”. Khai covers both eating and drinking. In Bangladesh water is usually pani; in West Bengal it is usually jol.'},
+{p:'Sreemangal',t:'Count and bargain',w:W('এক~ek~one|দুই~dui~two|তিন~tin~three|চার~char~four|পাঁচ~pãch~five|ছয়~chhoy~six|সাত~shat~seven|আট~at~eight|নয়~noy~nine|দশ~dosh~ten'),
+ s:W('এটার দাম কত~etar dam koto~how much is this|আমি তিনটা রুটি চাই~ami tinta ruti chai~I want three flatbreads|দুইটা ডিম দিন~duita dim din~please give two eggs|দাম একটু কমান~dam ektu koman~please lower the price a little'),
+ n:'When you count things, add -ta to the number: tinta ruti is “three flatbreads”. The noun itself stays the same. Din and koman are already polite, so no separate “please” is needed.'},
+{p:'Sylhet',t:'Find your way',w:W('বাস~bas~bus|রিকশা~riksha~rickshaw|ট্রেন~tren~train|কোথায়~kothay~where|এখানে~ekhane~here|ডানে~dane~to the right|বামে~bame~to the left|সোজা~shoja~straight'),
+ s:W('বাস কোথায়~bas kothay~where is the bus|ডানে যান~dane jan~go right|এখানে থামুন~ekhane thamun~stop here|আমি ঢাকা যাব~ami Dhaka jabo~I will go to Dhaka'),
+ n:'Jan and thamun are the polite forms to use with a driver. The place comes before the verb: “I Dhaka will-go”.'},
+{p:"Cox's Bazar",t:'Talk about the day',w:W('আজ~aj~today|সকাল~shokal~morning|রাত~rat~night|সমুদ্র~shomudro~sea|বৃষ্টি~brishti~rain|সুন্দর~shundor~beautiful|বড়~boro~big|গরম~gorom~hot'),
+ s:W('সমুদ্র খুব সুন্দর~shomudro khub shundor~the sea is very beautiful|আজ খুব গরম~aj khub gorom~today is very hot|কাল বৃষ্টি হবে~kal brishti hobe~it will rain tomorrow|আমি বাংলা শিখছি~ami bangla shikhchhi~I am learning Bangla'),
+ n:'Kal means both “tomorrow” and “yesterday”. The verb tells you which: hobe is “will be”, so kal brishti hobe is about tomorrow.'}];
+const L=s=>s.split(' ').map(x=>{const[b,r]=x.split(':');return{b,r,e:r}});
+const VOW=L('অ:o আ:a ই:i ঈ:i উ:u ঊ:u ঋ:ri এ:e ঐ:oi ও:o ঔ:ou');
+const CON=L('ক:k খ:kh গ:g ঘ:gh ঙ:ng চ:ch ছ:chh জ:j ঝ:jh ঞ:n ট:ṭ ঠ:ṭh ড:ḍ ঢ:ḍh ণ:n ত:t থ:th দ:d ধ:dh ন:n প:p ফ:ph ব:b ভ:bh ম:m য:j র:r ল:l শ:sh ষ:sh স:sh হ:h ড়:ṛ ঢ়:ṛh য়:y');
+// What each word in the sentences means on its own
+const G=Object.fromEntries('আমি~I|ভালো~good, well|আছি~am|তুমি~you|কেমন~how|আছো~are|আমার~my|নাম~name|রিনা~Rina|তোমার~your|কী~what|ও~he, she|ভাই~brother|বন্ধু~friend|একটা~a, one|বোন~sister|আছে~there is|মা~mother|আছেন~is (polite)|ভাত~rice|খাই~eat, drink|চা~tea|পানি~water|চাই~want|কি~makes a question|মাছ~fish|খাও~eat, drink|এটার~of this|দাম~price|কত~how much|তিনটা~three|রুটি~flatbread|দুইটা~two|ডিম~egg|দিন~please give|একটু~a little|কমান~please lower|বাস~bus|কোথায়~where|ডানে~to the right|যান~go|এখানে~here|থামুন~stop|ঢাকা~Dhaka|যাব~will go|সমুদ্র~sea|খুব~very|সুন্দর~beautiful|আজ~today|গরম~hot|কাল~tomorrow|বৃষ্টি~rain|হবে~will be|বাংলা~Bangla|শিখছি~am learning'.split('|').map(x=>x.split('~')));
+const R={};for(const x of C.flatMap(u=>u.s)){const r=x.r.split(' ');x.b.split(' ').forEach((t,i)=>R[t]=r[i])}
+// Lessons per stop. The first two stops go slowly: two or three new words at a time.
+const SLOW=2;
+const LES=C.map((c,u)=>{const w=c.w,h=Math.ceil(w.length/2),a=Math.ceil(h/2),b=h+Math.ceil((w.length-h)/2);
+  return(u<SLOW?[['','First words',0,a],['b','Next words',a,h],['','More words',h,b],['b','Last words',b,w.length],['','Two sentences',0,2],['b','Two more sentences',2,4]]
+   :[['','First words',0,h],['','More words',h,w.length],['','Put it together',0,4]]).map(([x,t,from,to],i)=>{const n=u<SLOW?i>>1:i;return{id:u+'-'+n+x,u,n,t,from,to,slow:u<SLOW,x:n==2?c.s.slice(from,to):w.slice(from,to)}})});
+const BY=Object.fromEntries(LES.flat().map(l=>[l.id,l]));
+
+// ---- Letters course. ◌ marks a sign that attaches to a consonant. letter~sound~hint / word~romanised~meaning
+const STEPS=[
+['ম~m~Like m in “moon”.|ন~n~Like n in “name”.|আ~a~Like a in “father”.|◌া~a~The same “a” sound as আ, written after a consonant.|ব~b~Like b in “boat”.','মা~ma~mother|আম~am~mango|নাম~nam~name|বাবা~baba~father'],
+['ক~k~Like k in “sky”, with no puff of air.|ল~l~Like l in “leaf”.|র~r~A light, tapped r.|ত~t~A soft t, with the tongue touching the teeth.|অ~o~Like o in “hot” said with rounded lips. It is the sound already built into every consonant.','কান~kan~ear|রাত~rat~night|লাল~lal~red|কলম~kolom~pen'],
+['দ~d~A soft d, with the tongue touching the teeth.|চ~ch~Like ch in “chat”.|স~sh~Usually sh, as in “ship”.|ই~i~Like ee in “see”.|◌ি~i~The same sound as ই. It is written before its consonant but said after it.','চা~cha~tea|সাত~shat~seven|তিন~tin~three|চিনি~chini~sugar'],
+['হ~h~Like h in “hat”.|ট~ṭ~A hard t, with the tongue curled back.|ছ~chh~Like চ with a strong puff of air.|এ~e~Like e in “bed”, or longer.|◌ে~e~The same sound as এ. Written before its consonant, said after it.','হাত~hat~hand|টাকা~taka~money|মাছ~machh~fish|ছেলে~chhele~boy'],
+['প~p~Like p in “spin”, with no puff of air.|ভ~bh~Like b with a puff of air.|শ~sh~Like sh in “ship”.|ও~o~Like o in “go”.|◌ো~o~The same sound as ও. Its two halves sit on either side of the consonant.','ভাত~bhat~rice|ভালো~bhalo~good|বোন~bon~sister|পানি~pani~water'],
+['খ~kh~Like k in “kite”, with a puff of air.|গ~g~Like g in “go”.|জ~j~Like j in “jam”.|উ~u~Like oo in “food”.|◌ু~u~The same sound as উ, written under its consonant.','আজ~aj~today|গরম~gorom~hot|দুই~dui~two|খাবার~khabar~food'],
+['য~j~Said just like জ in most words.|য়~y~A light y, or a glide between vowels.|ঈ~i~Said just like ই. Only the spelling differs.|◌ী~i~The same sound as ঈ, written after its consonant.','মেয়ে~meye~girl|নদী~nodi~river|নয়~noy~nine|যাব~jabo~will go'],
+['থ~th~A soft t with a puff of air. Not the th in “thin”.|ধ~dh~A soft d with a puff of air.|ঊ~u~Said just like উ. Only the spelling differs.|◌ূ~u~The same sound as ঊ, written under its consonant.','মাথা~matha~head|ধান~dhan~rice plant|দূর~dur~far|থামুন~thamun~stop'],
+['ফ~ph~Like p with a puff of air, often close to f.|ঘ~gh~Like g with a puff of air.|ঝ~jh~Like j with a puff of air.|ড~ḍ~A hard d, with the tongue curled back.','ফল~phol~fruit|ঘর~ghor~room|ঝাল~jhal~spicy|ডাল~dal~lentils'],
+['ঠ~ṭh~A hard t with a puff of air.|ড়~ṛ~A quick r: flick the curled tongue forward.|ঢ~ḍh~A hard d with a puff of air.','ঠিক~thik~correct|বড়~boro~big|বাড়ি~bari~home|ঢাকা~Dhaka~Dhaka'],
+['ঐ~oi~Like “oy” in “boy”.|◌ৈ~oi~The same sound as ঐ, written before its consonant.|ঔ~ou~Like “o” sliding into “oo”.|◌ৌ~ou~The same sound as ঔ, on both sides of its consonant.','তৈরি~toiri~ready|নৌকা~nouka~boat|দৌড়~dour~a run'],
+['ষ~sh~Said just like শ.|ণ~n~Said just like ন.|ঋ~ri~Like “ri” in “rich”.|◌ৃ~ri~The same sound as ঋ, written under its consonant.','মানুষ~manush~person|কারণ~karon~reason|ঋণ~rin~loan|কৃষি~krishi~farming'],
+['ঙ~ng~Like ng in “song”.|ঞ~n~Close to n. You will mostly see it joined to another letter.|ঢ়~ṛh~Like ড়, but rare. You will meet it in very few words.','রঙ~rong~colour|আষাঢ়~asharh~a monsoon month'],
+['◌ং~ng~Also ng, written after a vowel.|◌ঁ~~~Say the vowel partly through your nose.|ন্ধ~ndh~ন and ধ joined together. Bangla often joins two consonants into one shape.|ষ্ট~shṭ~ষ and ট joined together.','বাংলা~bangla~Bangla|চাঁদ~chãd~moon|বন্ধু~bondhu~friend|মিষ্টি~mishti~sweets']
+].map(([g,w])=>({g:g.split('|').map(x=>{const i=x.indexOf('~'),j=x.indexOf('~',i+2);const b=x.slice(0,i),r=x.slice(i+1,j)=='~'?'nasal':x.slice(i+1,j);return{b,r,e:r,h:x.slice(j+1)}}),w:W(w)}));
+const nf=t=>t.normalize('NFC'),GLY=Object.fromEntries(STEPS.flatMap(t=>t.g).map(g=>[nf(g.b),g]));
+const parts=w=>(nf(w).match(/ন্ধ|ষ্ট|.\u09bc?/gu)||[]).map(t=>GLY[t]||GLY['◌'+t]||{b:t,r:'?'});
+const ALL=C.flatMap(u=>[...u.w,...u.s]),FIND=Object.fromEntries(ALL.map(x=>[x.b,x]));
+
+// ---- Helpers
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const day=(back=0)=>{const d=new Date();d.setDate(d.getDate()-back);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const bagh='<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#bagh"/></svg>';
+const spk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15 9q3 3 0 6M18 6q6 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+let mt;const msg=t=>{const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,3500)};
+
+// ---- Progress: this browser, plus the signed-in person's private record when hosted
+const KEY='bagh-bangla-1',GOAL=30;
+// Before v2, one ticket covered what is now two at the early stops: keep both stamped
+const up=d=>{d={...d,done:{...d.done}};if(d.v!==2){for(const i of['0-0','0-1','0-2','1-0','1-1','1-2'])if(d.done[i])d.done[i+'b']??=d.done[i];d.v=2}return d};
+const blank=()=>({v:2,done:{},days:{},miss:{},rom:true});
+let S=blank(),cloud=null,timer;
+try{S={...S,...up(JSON.parse(localStorage.getItem(KEY)||'{}'))}}catch{}
+let kept=true;const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{kept=false}};
+try{localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test')}catch{kept=false}
+const push=()=>{clearTimeout(timer);timer=setTimeout(()=>cloud?.set(JSON.parse(JSON.stringify(S))).catch(()=>msg('Progress is saved on this device only right now.')),500)};
+const save=()=>{local();push()};
+const total=()=>Object.values(S.days).reduce((a,b)=>a+b,0);
+const streak=()=>{let n=0,i=S.days[day()]?0:1;while(S.days[day(i++)])n++;return n};
+const most=(a={},b={})=>{const o={...a};for(const k in b)o[k]=Math.max(o[k]||0,b[k]);return o};
+// Progress code: a copy of the record as plain text, merged (never overwritten) on restore
+const toCode=()=>'BAGH1.'+btoa(unescape(encodeURIComponent(JSON.stringify({v:2,done:S.done,days:S.days,miss:S.miss}))));
+function fromCode(t){try{t=t.replace(/\s/g,'');if(!t.startsWith('BAGH1.'))return false;const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(6)))));
+  const ok=(o,test,max)=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>test(k)&&Number.isInteger(v)&&v>0&&v<=max));
+  S={...S,done:most(S.done,ok(d.done,k=>BY[k]||/^L-\d+$/.test(k)&&STEPS[k.slice(2)],1e4)),days:most(S.days,ok(d.days,k=>/^\d{4}-\d\d-\d\d$/.test(k),1e5)),miss:most(S.miss,ok(d.miss,k=>FIND[k],5))};save();return true}catch{return false}}
+async function connect(){try{
+  const c=window.claude;if(!c?.use)return;
+  const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;
+  const doc=db.doc('data/users/'+id+'/progress'),snap=await doc.get();
+  if(snap.metadata?.fromCache)return;
+  if(snap.exists){const d=up(snap.data());S={...S,done:most(S.done,d.done),days:most(S.days,d.days),miss:most(S.miss,d.miss)};local()}
+  cloud=doc;push();if(!P)draw()}catch{}}
+
+// ---- Audio: ready-made clips in audio.json first ({t: Bangla text, a: base64 MP3}), then a Bangla voice on the device, then the hosted voice
+const CLIP={},player=new Audio();
+const clips=fetch('audio.json').then(r=>r.json()).then(a=>{for(const x of a)CLIP[x.t]=x.a}).catch(()=>{});
+async function clip(text){const k=nf(text);if(!CLIP[k])await Promise.race([clips,new Promise(r=>setTimeout(r,4000))]);
+  const c=CLIP[k];if(!c)return false;window.speechSynthesis?.cancel();
+  const old=player.src;player.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(c),x=>x.charCodeAt(0))],{type:'audio/mpeg'}));if(old)URL.revokeObjectURL(old);
+  try{await player.play()}catch(e){if(e.name!='AbortError')throw e}return true}
+let tts=null,voice=null;
+// Prefer a downloaded higher-quality voice, then Bangladeshi over Indian Bangla
+const rank=v=>(/premium/i.test(v.name+v.voiceURI)?4:/enhanced/i.test(v.name+v.voiceURI)?2:0)+(/BD/i.test(v.lang)?1:0);
+const voices=()=>{voice=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^bn/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a))[0]||null};
+voices();window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
+const canHear=()=>!!(voice||tts||Object.keys(CLIP).length);
+async function say(text){try{
+  if(await clip(text))return true;
+  if(voice){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=.5;speechSynthesis.speak(u);return true}
+  if(tts){await tts.speak(text,{rate:.7});return true}
+  msg('No Bangla voice is available here. Use the English spelling as a guide.')
+ }catch(e){if(!/stop|abort|replac|cancel/i.test(e?.code||''))msg('Audio is not available right now.')}return false}
+// A sign such as ◌া cannot be said alone: play its full letter, or a word that uses it
+const SIGN={'া':'আ','ি':'ই','ী':'ঈ','ু':'উ','ূ':'ঊ','ৃ':'ঋ','ে':'এ','ৈ':'ঐ','ো':'ও','ৌ':'ঔ','ং':'বাংলা','ঁ':'চাঁদ'};
+const aloud=b=>b[0]=='◌'?SIGN[b.slice(1)]:b;
+// Button sounds: [pitch, start, length]
+const FX={tap:[[520,0,.05]],match:[[780,0,.1]],good:[[660,0,.12],[990,.1,.25]],bad:[[230,0,.16],[170,.13,.25]],end:[[523,0,.14],[659,.12,.14],[784,.24,.14],[1047,.36,.45]]};
+let ac;const fx=k=>{if(S.sfx===false)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume();const now=ac.currentTime+.01;
+  for(const[f,at,len]of FX[k]){const o=ac.createOscillator(),g=ac.createGain(),t=now+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}}catch{}};
+// The Bangla a tapped choice stands for, if any
+const choiceText=d=>{const x=P?.q[P.i];if(!x||checked)return'';if(d.pick)return/speak|find|letter|read/.test(x.k)?aloud(x.o[d.pick].b):'';if(d.in&&x.to=='b')return x.tiles[d.in];if(d.pair?.[0]=='b')return x.a[d.pair.slice(1)].b;return''};
+const sayBtn=(b,xl='')=>`<button class="say ${xl}" data-say="${esc(b)}" aria-label="Listen">${spk}</button>`;
+const rom=x=>S.rom?`<span class="rom">${esc(x.r)}</span>`:'';
+
+// ---- Lessons
+let P=null,view='trip',pick=null,tray=[],checked=false,sel=null,solved=0;
+const ex=(k,x)=>({k,b:x.b,r:x.r,e:x.e});
+const choices=(x,pool,f,max=4)=>{const seen=new Set([x[f]]),o=[x];for(const y of mix(pool)){if(o.length>=max)break;if(!seen.has(y[f])&&y.b!==x.b&&y.e!==x.e){seen.add(y[f]);o.push(y)}}return mix(o)};
+const mean=(x,p,m)=>({...ex('mean',x),o:choices(x,p,'e',m)}),speak=(x,p,m)=>({...ex('speak',x),o:choices(x,p,'b',m)}),hear=(x,p,m)=>canHear()?{...ex('hear',x),o:choices(x,p,'e',m)}:mean(x,p,m);
+const pairs=a=>({k:'pairs',a:mix(a).slice(0,4)});
+const build=(x,to,pool,more=3)=>{const w=x[to].split(' '),extra=mix([...new Set(pool.filter(y=>y.b!==x.b).flatMap(y=>y[to].split(' ')))].filter(t=>!w.includes(t))).slice(0,more);return{...ex('build',x),to,tiles:mix([...w,...extra])}};
+// Slow lessons only ever offer words the learner has already met
+function gentle(l){const c=C[l.u],q=[],ws=l.x;
+  if(l.n==2){for(const x of ws)q.push(ex('new',x),build(x,'e',c.s,0),build(x,'e',c.s,2));
+    for(const x of mix(ws))q.push(build(x,'b',c.s,0));for(const x of mix(ws))q.push(build(x,'b',ws,2));return q}
+  const old=[...C.slice(0,l.u).flatMap(k=>k.w),...c.w.slice(0,l.from)],all=[...old,...ws];
+  mix(c.w.slice(0,l.from)).slice(0,2).forEach(x=>q.push(mean(x,old,3)));
+  ws.forEach((x,i)=>{const seen=[...old,...ws.slice(0,i+1)];q.push(ex('new',x));if(seen.length>1)q.push(mean(x,seen,i?3:2));if(i==1)q.push(mean(ws[0],seen,2))});
+  mix(ws).forEach(x=>q.push(speak(x,all,3)));q.push({k:'pairs',a:[...ws,...mix(old)].slice(0,4)});
+  mix(ws).forEach(x=>q.push(hear(x,all,3)));mix(ws).slice(0,2).forEach(x=>q.push(speak(x,all,4)));return q}
+function letterStep(i){const{g,w}=STEPS[i],og=STEPS.slice(0,i).flatMap(t=>t.g),ow=STEPS.slice(0,i).flatMap(t=>t.w),q=[],snd=(x,p,m)=>({...ex('letter',x),o:choices(x,p,'e',m)}),read=(x,p,m)=>({...ex('read',x),o:choices(x,p,'r',m)});
+  if(!i)q.push({k:'note'});
+  mix(og).slice(0,3).forEach(x=>q.push(snd(x,og,3)));
+  g.forEach((x,j)=>{const seen=[...og,...g.slice(0,j+1)];q.push({...ex('glyph',x),h:x.h});if(seen.length>1)q.push(snd(x,seen,j?3:2))});
+  mix(g).slice(0,3).forEach(x=>q.push({...ex('find',x),o:choices(x,[...og,...g],'b',4)}));
+  w.forEach((x,j)=>{q.push(ex('blend',x));const seen=[...ow,...w.slice(0,j+1)];if(seen.length>1)q.push(read(x,seen,3))});
+  mix(w).slice(0,3).forEach(x=>q.push(read(x,[...ow,...w],4)));return q}
+function lesson(id){const l=BY[id];if(l.slow)return gentle(l);const{u,n}=l,c=C[u],h=Math.ceil(c.w.length/2),q=[];
+  if(n<2){const ws=n?c.w.slice(h):c.w.slice(0,h);
+    for(let i=0;i<ws.length;i+=2){const two=ws.slice(i,i+2);two.forEach(x=>q.push(ex('new',x)));mix(two).forEach(x=>q.push(mean(x,c.w)))}
+    q.push(pairs(ws));mix(ws).slice(0,3).forEach(x=>q.push(speak(x,c.w)));mix(ws).slice(0,2).forEach(x=>q.push(hear(x,c.w)));
+    if(n){const x=c.s[0];q.push(ex('new',x),build(x,'e',c.s))}
+  }else{for(const x of c.s)q.push(ex('new',x),build(x,'e',c.s));mix(c.s).forEach(x=>q.push(build(x,'b',c.s)));q.push(pairs(c.w));mix(c.w).slice(0,2).forEach(x=>q.push(hear(x,c.w)))}
+  return q}
+function begin(id,q,title){P={id,title,q,i:0,n:q.length,wrong:0,first:0};reset();draw();scrollTo(0,0)}
+const reset=()=>{pick=null;tray=[];checked=false;sel=null;solved=0};
+function start(id){if(id[0]=='L'){const i=+id.slice(2);begin(id,letterStep(i),'Letters')}else begin(id,lesson(id),C[BY[id].u].t)}
+function review(){const ks=Object.keys(S.miss).filter(b=>FIND[b]).sort((a,b)=>S.miss[b]-S.miss[a]).slice(0,8);
+  begin('review',ks.map(b=>{const x=FIND[b],s=C.flatMap(u=>u.s);return s.includes(x)?build(x,'e',s):Math.random()<.5?mean(x,C.flatMap(u=>u.w)):speak(x,C.flatMap(u=>u.w))}),'Tricky words')}
+function letters(set){begin('letters',mix(set).slice(0,8).flatMap(x=>[{...ex('letter',x),o:choices(x,set,'e')}]),'Letters')}
+
+const TITLE={new:'New to you',mean:'What does this mean?',speak:'How do you say this?',hear:'What do you hear?',pairs:'Match the pairs',build:'Build the sentence',letter:'Which sound does it make?',find:'Which letter makes this sound?',glyph:'A new letter',note:'How Bangla writing works',blend:'Read a word, sound by sound',read:'Read this word'},CARD={new:1,glyph:1,note:1,blend:1};
+const chips=(a,j)=>`<div class="gloss">${a.map(([b,r,g],i)=>(i&&j?`<b>${j[i-1]||j[0]}</b>`:'')+`<span><b lang="bn">${esc(b)}</b><small>${esc(r)}</small>${g?esc(g):''}</span>`).join('')}</div>`;
+function drawPlay(){
+  if(P.i>=P.q.length)return drawEnd();
+  const x=P.q[P.i],bn=(t,x)=>`<span lang="bn">${esc(t)}</span>${S.rom&&x?`<span class="rom">${esc(x.r)}</span>`:''}`;let h='';
+  const bub=(m)=>`<div class="ask">${bagh}<div class="bub">${m}</div></div>`;
+  const opts=(f)=>`<div class="opts">${x.o.map((o,i)=>`<button class="op" data-pick="${i}" aria-pressed="false">${f(o)}</button>`).join('')}</div>`;
+  const word=`<div class="big" lang="bn">${esc(x.b)}</div>${rom(x)}`;
+  if(x.k=='new')h=bub(`<div class="row" style="margin:0">${sayBtn(x.b)}<div><div class="big" lang="bn">${esc(x.b)}</div><span class="rom">${esc(x.r)}</span></div></div>`)+`<p class="big">${esc(cap(x.e))}</p>`+(x.b.includes(' ')?`<div><p>Word by word</p>${chips(x.b.split(' ').map(t=>[t,R[t],G[t]]))}</div>`:'');
+  if(x.k=='note')h=bub('<div class="big">Letters hang from a line</div>')+`<p class="hint">Read from left to right. Every consonant has a soft “o” built in, so ম on its own is said “mo”.</p><p class="hint">To change that vowel, a small sign is added to the consonant:</p>${chips([['ম','mo'],['◌া','a'],['মা','ma']],['+','='])}`;
+  if(x.k=='glyph')h=bub(`<div class="row" style="margin:0">${sayBtn(aloud(x.b))}<div class="glyph" lang="bn">${esc(x.b)}</div><div class="big">${esc(x.r)}</div></div>`)+`<p class="hint">${esc(x.h)}</p>`;
+  if(x.k=='blend')h=bub(`<div class="row" style="margin:0">${sayBtn(x.b)}<div><div class="big" lang="bn">${esc(x.b)}</div><span class="rom">${esc(x.r)}</span></div></div>`)+chips(parts(x.b).map(g=>[g.b,g.r]),['+'])+`<p class="big">${esc(cap(x.e))}</p>`;
+  if(x.k=='read')h=bub(`<div class="big" lang="bn" style="font-size:52px">${esc(x.b)}</div>`)+opts(o=>esc(o.r));
+  if(x.k=='find')h=bub(`<div class="big">${esc(x.r)}</div>`)+opts(o=>`<span class="big" lang="bn">${esc(o.b)}</span>`);
+  if(x.k=='mean')h=bub(`<div class="row" style="margin:0">${sayBtn(x.b)}<div>${word}</div></div>`)+opts(o=>esc(o.e));
+  if(x.k=='letter')h=bub(`<div class="big" lang="bn" style="font-size:64px">${esc(x.b)}</div>`)+opts(o=>esc(o.e));
+  if(x.k=='speak')h=bub(`<div class="big">${esc(x.e)}</div>`)+opts(o=>bn(o.b,o));
+  if(x.k=='hear')h=bub(sayBtn(x.b,'xl')+`<div id="heard"></div><button id="cant">Can't listen now</button>`)+opts(o=>esc(o.e));
+  if(x.k=='build')h=bub(x.to=='e'?`<div class="row" style="margin:0">${sayBtn(x.b)}<div>${word}</div></div>`:`<div class="big">${esc(cap(x.e))}</div>`)+'<div class="tray" aria-label="Your answer"></div><div class="bank"></div>';
+  if(x.k=='pairs'){x.l??=mix(x.a.map((_,i)=>i));x.m??=mix(x.a.map((_,i)=>i));h=`<div class="opts">${x.l.map((l,i)=>`<button class="op" data-pair="b${l}" aria-pressed="false">${bn(x.a[l].b,x.a[l])}</button><button class="op" data-pair="e${x.m[i]}" aria-pressed="false">${esc(x.a[x.m[i]].e)}</button>`).join('')}</div>`}
+  app.innerHTML=`<main id="play"><div class="ptop"><button id="x" aria-label="Leave lesson">×</button><div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${Math.round(P.i/P.q.length*100)}"><i style="width:${P.i/P.q.length*100}%"></i></div></div>
+  <section class="ex"><h2 tabindex="-1">${x.again?'Try this one again':TITLE[x.k]}</h2>${h}</section>
+  <div class="foot" aria-live="polite"><div><p></p><button class="go" id="next">${CARD[x.k]?'Got it':'Check'}</button></div></div></main>`;
+  if(x.k=='build')tiles();ready();$('h2',app).focus({preventScroll:true})}
+function ready(){const x=P.q[P.i];$('#next').disabled=!(checked||CARD[x.k]||(x.k=='build'?tray.length:x.k=='pairs'?false:pick!=null))}
+function tiles(){const x=P.q[P.i],l=x.to=='b'?' lang="bn"':'',t=(i,a)=>`<button class="op" ${a}="${i}"${l}>${esc(x.tiles[i])}${x.to=='b'&&S.rom?`<span class="rom">${esc(R[x.tiles[i]])}</span>`:''}</button>`;
+  $('.tray').innerHTML=tray.map(i=>t(i,'data-out')).join('');$('.bank').innerHTML=x.tiles.map((_,i)=>tray.includes(i)?'':t(i,'data-in')).join('');ready()}
+function verdict(ok,title,line){checked=true;if(P.q[P.i].k!='pairs')player.pause();fx(ok?'good':'bad');const f=$('.foot');f.classList.add(ok?'good':'bad');$('p',f).innerHTML=`<strong>${esc(title)}</strong>${line}`;$('#next').textContent='Continue';ready();$('#next').focus()}
+function check(){const x=P.q[P.i];let ok;
+  if(x.k=='build'){const he=s=>x.b.startsWith('ও ')?s.replace(/^she /,'he '):s;ok=he(tray.map(i=>x.tiles[i]).join(' '))===he(x[x.to]);$$('.tray .op,.bank .op').forEach(b=>b.disabled=true)}
+  else{ok=x.o[pick].b===x.b;$$('[data-pick]').forEach((b,i)=>{b.disabled=true;if(x.o[i].b===x.b)b.classList.add('good');else if(i===pick)b.classList.add('bad')})}
+  if(ok){if(!x.again)P.first++;if(S.miss[x.b]&&!x.again&&--S.miss[x.b]<1)delete S.miss[x.b]}
+  else{P.wrong++;if(FIND[x.b])S.miss[x.b]=Math.min(5,(S.miss[x.b]||0)+1);P.q.push({...x,again:true})}
+  save();
+  const ans=x.k=='letter'||x.k=='find'?`<span lang="bn">${esc(x.b)}</span> sounds like “${esc(x.e)}”`:`<span lang="bn">${esc(x.b)}</span> (${esc(x.r)}): ${esc(x.e)}`;
+  verdict(ok,ok?['Darun! (Great!)','Shabash! (Well done!)','Thik achhe! (Correct!)'][P.i%3]:'Not quite',ans)}
+function next(){if($('#next').disabled)return;if(checked||CARD[P.q[P.i].k]){P.i++;reset();if(P.i>=P.q.length)finish();draw();scrollTo(0,0)}else check()}
+function finish(){fx('end');P.xp=P.id=='letters'||P.id=='review'?10:15;if(!P.wrong)P.xp+=5;S.days[day()]=(S.days[day()]||0)+P.xp;if(P.id.includes('-'))S.done[P.id]=(S.done[P.id]||0)+1;save()}
+function drawEnd(){app.innerHTML=`<main id="play"><section class="ex end">${bagh}<h1 tabindex="-1">${P.wrong?'Lesson complete':'Not one mistake!'}</h1><p>${P.id[0]=='L'?`Letters step ${+P.id.slice(2)+1} is stamped.`:P.id.includes('-')?`Your ${esc(C[P.id[0]].p)} ticket is stamped.`:'Good practice. That makes the next lesson easier.'}</p>
+ <dl><div><dt>Points</dt><dd>+${P.xp}</dd></div><div><dt>Mistakes</dt><dd>${P.wrong}</dd></div><div><dt>Day streak</dt><dd>${streak()}</dd></div></dl><button class="go" id="home">${P.id[0]=='L'||P.id=='letters'?'Back to letters':'Back to the journey'}</button></section></main>`;$('h1').focus({preventScroll:true})}
+
+// ---- Main screens
+const ids=Object.keys(BY),nextL=()=>STEPS.findIndex((_,i)=>!S.done['L-'+i]);
+const scene=`<svg viewBox="0 0 600 420" role="img" aria-label="A smiling tiger in a red scarf rowing a painted wooden boat at sunrise">
+<circle cx="385" cy="170" r="150" fill="#ff8a3c"/><circle cx="385" cy="170" r="112" fill="#ffab4d"/>
+<clipPath id="bank"><path d="M-10 424Q0 262 120 236L300 0H2000V424z"/></clipPath><path clip-path="url(#bank)" d="M0 262q60-52 120-26 50-60 120-14 70-30 130 6 80-50 230-6 200 40 1400 0v80H0z" fill="#3f9a7c"/>
+<g fill="none" stroke="#0e5b50" stroke-width="9" stroke-linecap="round"><path d="M70 290q12-90-4-160M520 292q-16-100 6-190"/></g>
+<g fill="#0e6b58"><path d="M66 132q-52-32-70 14 38-18 70-14zM66 132q-26-52-66-44 40 12 66 44zM66 132q14-56 58-46-36 12-58 46zM66 132q56-22 68 26-30-24-68-26z"/><path d="M526 104q-52-32-70 14 38-18 70-14zM526 104q-26-52-66-44 40 12 66 44zM526 104q14-56 58-46-36 12-58 46zM526 104q56-22 68 26-30-24-68-26z"/></g>
+<rect clip-path="url(#bank)" y="284" width="2000" height="140" fill="#0a8794"/><path d="M285 290h200l40 130H245z" fill="#ffb95a" opacity=".45"/>
+<g class="boat"><path d="M392 214l74 176" stroke="#5b2a14" stroke-width="10" stroke-linecap="round"/><path d="M455 362l22-9 18 48q-16 12-26 0z" fill="#8a431c"/>
+<path d="M232 330q-8-100 68-104 76 4 68 104z" fill="#f58a24"/><path d="M330 236q46 22 38 94h-44q22-46 6-94z" fill="#d96a12"/><path d="M236 278l28 6-28 9zM364 278l-28 6 28 9z" fill="#2a1713"/><path d="M268 330q-4-66 32-68 36 2 32 68z" fill="#fff3e1"/>
+<path d="M348 256q40-2 48-28" stroke="#d96a12" stroke-width="28" stroke-linecap="round" fill="none"/>
+<use href="#bagh" x="205" y="52" width="190" height="190"/><path d="M240 220q60 34 120 0l6 22q-64 36-132 0z" fill="#d8155a"/><path d="M262 244l-12 56 28-6 8-44z" fill="#a30c41"/><path d="M254 280l28-6M252 290l28-6" stroke="#fff" stroke-width="3"/>
+<path d="M92 292q46 34 210 34t206-40q-20 90-110 98H206Q120 376 92 292z" fill="#a34a1c"/><path d="M112 326q56 32 190 32t182-30q-28 52-86 56H206q-66-6-94-58z" fill="#6e2c11"/>
+<path d="M98 304q60 36 204 36t200-40" fill="none" stroke="#ffd23d" stroke-width="7"/>
+<g fill="#ffd23d">${[180,240,300,360,420].map(x=>`<circle cx="${x}" cy="362" r="8"/>`).join('')}</g><g fill="#d8155a">${[210,270,330,390].map(x=>`<circle cx="${x}" cy="363" r="6"/>`).join('')}</g></g>
+<path clip-path="url(#bank)" d="M0 378q40-14 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0v50H0z" fill="#056a78"/><path d="M40 402h70M250 408h90M470 400h64" stroke="#6fc9cd" stroke-width="5" stroke-linecap="round"/></svg>`;
+function shell(body){const st=streak();app.innerHTML=`<header><div class="in"><span class="logo">Bagh Bangla</span><div class="stats"><span><b>${st}</b> day streak</span><span><b>${total()}</b> points</span></div>
+ <nav aria-label="Main">${[['trip','Journey'],['abc','Letters'],['words','Words']].map(([v,t])=>`<button data-view="${v}"${v==view?' aria-current="page"':''}>${t}</button>`).join('')}</nav></div></header><main>${body}</main>`}
+function drawTrip(){const nx=ids.find(i=>!S.done[i]),l=BY[nx||'0-0'],u=l.u,nl=nextL(),t=S.days[day()]||0;
+ shell(`<section class="hero"><div class="in"><div class="txt"><h1>${nx?(nx=='0-0'?'Learn Bangla, one stop at a time':`Next stop: ${esc(C[u].p)}`):'You reached the sea!'}</h1>
+ <p>${nx?`${esc(C[u].t)}. ${l.t}, about ${Math.round(lesson(l.id).length/5)*5} short steps.${l.slow?' No Bangla needed.':''}`:'Every ticket is stamped. Repeat any lesson to keep it fresh.'}</p><button class="go" data-go="${nx||'0-0'}">${nx=='0-0'?'Start first lesson':nx?'Continue':'Go round again'}</button>${nl<0?'':`<button class="alt" data-go="L-${nl}">Letters, step ${nl+1} of ${STEPS.length}</button>`}
+ <div class="goal">Today: ${t} of ${GOAL} points<div class="bar"><i style="width:${Math.min(100,t/GOAL*100)}%"></i></div></div></div>${scene}</div></section>
+ <div>${C.map((c,u)=>`<section class="stop"><div class="in"><div class="top"><div><h2>${esc(c.p)}</h2><p>${esc(c.t)}</p></div></div><div class="tix">${LES[u].map(l=>`<button class="tik${l.id==nx?' next':''}" data-go="${l.id}">${l.t}<small>${esc(cap(l.n==2?l.x[0].e:l.x.slice(0,3).map(w=>w.e).join(', ')))}</small>${S.done[l.id]?'<span class="stamp">Stamped</span>':''}</button>`).join('')}</div><p class="tip">${esc(c.n)}</p></div></section>`).join('')}</div>
+ <footer><div class="in">Lessons are open in any order. Missed questions come back before the lesson ends.<br>The voice is computer-generated with Piper, from a model trained on Bangla recordings by Google (OpenSLR 37, CC BY-SA 4.0) and Carnegie Mellon University.<br>${cloud?'Your progress saves to your Claude account.':kept?'Your progress saves in this browser only.':'This browser is not keeping your progress. Copy your code before you leave.'} <button class="alt" id="bkopen" style="margin:0">Back up or restore progress</button></div></footer>`)}
+function drawAbc(){const g=a=>`<div class="abc">${a.map(x=>`<button data-say="${esc(x.b)}" aria-label="${esc(x.b)}, sounds like ${esc(x.r)}"><b lang="bn">${esc(x.b)}</b><span>${esc(x.r)}</span></button>`).join('')}</div>`;
+ const nl=nextL();shell(`<div class="in page"><h1>Bangla letters</h1><p>Start at step 1. Each step teaches three to five letters, then has you read real words made only from letters you know.</p>
+ <div class="tix steps">${STEPS.map((t,i)=>`<button class="tik${i==nl?' next':''}" data-go="L-${i}">Step ${i+1}<small lang="bn">${t.g.map(g=>esc(g.b)).join('  ')}</small>${S.done['L-'+i]?'<span class="stamp">Stamped</span>':''}</button>`).join('')}</div>
+ <h1>All the letters</h1><p>Tap a letter to hear it. An h after a letter means a puff of air, and a dot below means the tongue curls back.</p>
+ <h2>Vowels</h2>${g(VOW)}<div class="row"><button class="go" data-abc="v">Practise vowels</button></div><h2>Consonants</h2>${g(CON)}<button class="go" data-abc="c">Practise consonants</button></div>`)}
+function drawWords(){const m=Object.keys(S.miss).filter(b=>FIND[b]).length;
+ shell(`<div class="in page"><h1>Words and phrases</h1><p>${m?`You have ${m} tricky ${m==1?'item':'items'} from past lessons.`:'Anything you miss in a lesson is collected here to practise.'}</p>
+ <div class="row"><input type="search" id="find" placeholder="Search English or Bangla" aria-label="Search words">${m?'<button class="go" id="rev">Practise tricky words</button>':''}</div>
+ <label><input type="checkbox" id="rom"${S.rom?' checked':''}> Show English spelling of Bangla in lessons</label><label><input type="checkbox" id="tapsay"${S.tapsay!==false?' checked':''}> Say Bangla choices aloud when tapped</label><label><input type="checkbox" id="sfx"${S.sfx!==false?' checked':''}> Button sounds</label><div id="list"></div></div>`);list('')}
+function list(q){q=q.trim().toLowerCase();const a=ALL.filter(x=>(x.b+' '+x.r+' '+x.e).toLowerCase().includes(q));$('#list').innerHTML=a.map(x=>`<div class="word">${sayBtn(x.b)}<div><b lang="bn">${esc(x.b)}</b><span class="rom">${esc(x.r)}</span></div><div>${esc(cap(x.e))}</div></div>`).join('')||'<p>No matches. Try a shorter word.</p>'}
+function draw(){P?drawPlay():view=='abc'?drawAbc():view=='words'?drawWords():drawTrip()}
+
+// ---- Events
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.say)return void say(d.say);
+ const bn=S.tapsay!==false&&choiceText(d);if(bn)say(bn);else if(b.id!='next'||checked||CARD[P?.q[P.i]?.k])fx('tap');
+ if(d.view){view=d.view;draw();scrollTo(0,0)}
+ else if(d.go)start(d.go);
+ else if(d.abc)letters(d.abc=='v'?VOW:CON);
+ else if(b.id=='rev')review();
+ else if(b.id=='next')next();
+ else if(b.id=='home'){view=P.id[0]=='L'||P.id=='letters'?'abc':'trip';P=null;draw();scrollTo(0,0)}
+ else if(b.id=='bkopen'){$('#code').value=toCode();$('#incode').value='';$('#bkmsg').textContent='';$('#bk').showModal()}
+ else if(b.id=='bkx')$('#bk').close();
+ else if(b.id=='copy'){const c=$('#code');try{await navigator.clipboard.writeText(c.value);$('#bkmsg').textContent='Copied.'}catch{c.focus();c.select();$('#bkmsg').textContent='Press and hold the selected code to copy it.'}}
+ else if(b.id=='restore'){if(fromCode($('#incode').value)){$('#bk').close();draw();msg('Progress restored.')}else $('#bkmsg').textContent='That code does not look right. Copy all of it, starting with BAGH1.'}
+ else if(b.id=='x')$('#quit').showModal();
+ else if(b.id=='stay')$('#quit').close();
+ else if(b.id=='leave'){$('#quit').close();P=null;draw()}
+ else if(b.id=='cant'){$('#heard').innerHTML=`<div class="big" lang="bn">${esc(P.q[P.i].b)}</div><span class="rom">${esc(P.q[P.i].r)}</span>`;b.hidden=true}
+ else if(d.pick&&!checked){pick=+d.pick;$$('[data-pick]').forEach((o,i)=>o.setAttribute('aria-pressed',i===pick));ready()}
+ else if(d.in&&!checked){tray.push(+d.in);tiles()}
+ else if(d.out&&!checked){tray=tray.filter(i=>i!=d.out);tiles()}
+ else if(d.pair&&!checked){
+  if(!sel||sel[0]==d.pair[0]){$$('[data-pair]').forEach(o=>{o.setAttribute('aria-pressed',o==b);o.classList.remove('bad')});sel=d.pair}
+  else{const o=$(`[data-pair="${sel}"]`),ok=sel.slice(1)==d.pair.slice(1);sel=null;for(const y of[o,b]){y.setAttribute('aria-pressed',false);y.classList.add(ok?'good':'bad');if(ok){y.disabled=true;y.classList.add('gone')}}
+   if(ok&&++solved==P.q[P.i].a.length)verdict(true,'All matched','');else fx(ok?'match':'bad')}}});
+document.addEventListener('touchstart',()=>{},{passive:true}); // lets iPhones show the pressed look
+document.addEventListener('input',e=>{if(e.target.id=='find')list(e.target.value);if(['rom','tapsay','sfx'].includes(e.target.id)){S[e.target.id]=e.target.checked;save()}});
+document.addEventListener('keydown',e=>{if(!P||P.i>=P.q.length||$('#quit').open||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(/^[1-4]$/.test(e.key))$(`[data-pick="${e.key-1}"]`)?.click();
+ if(e.key=='Enter'&&!e.target.closest('button:not([data-pick]):not(:disabled)')){e.preventDefault();$('#next')?.click()}});
+const boot=d=>{if(d?.P){P=d.P;view=d.view||'trip'}draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({P,view}));hot?.ready?hot.ready(boot):boot(hot?.data);
+connect();window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{});
+}
+</script></body></html>
